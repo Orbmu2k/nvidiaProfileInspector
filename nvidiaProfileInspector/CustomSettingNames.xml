@@ -1927,6 +1927,23 @@ When any driver flags are set HDR will be applied via driver instead of through 
 			<AlternateNames>ReBAR - Options, Resizable Bar - Options</AlternateNames>
 		</CustomSetting>
 		<CustomSetting>
+			<UserfriendlyName>rBAR - Mode</UserfriendlyName>
+			<HexSettingID>0x00C09D09</HexSettingID>
+			<Description>Conservative mode is the standard and Optimized mode is aggressive driver scheduling and it's used by NVIDIA in Whitelisted Titles</Description>
+			<GroupName>07 - System, Memory and Compute</GroupName>
+			<AlternateNames>ReBAR - Enable, Resizable Bar - Enable</AlternateNames>
+			<SettingValues>
+				<CustomSettingValue>
+					<UserfriendlyName>Conservative</UserfriendlyName>
+					<HexValue>0x00000000</HexValue>
+				</CustomSettingValue>
+				<CustomSettingValue>
+					<UserfriendlyName>Optimized</UserfriendlyName>
+					<HexValue>0x00000002</HexValue>
+				</CustomSettingValue>
+			</SettingValues>
+		</CustomSetting>
+		<CustomSetting>
 			<UserfriendlyName>rBAR - Intel CPU Exclusion</UserfriendlyName>
 			<HexSettingID>0x00E942FC</HexSettingID>
 			<Description>Stores the Intel CPU exclusion mask used by the Resizable BAR policy logic.</Description>
