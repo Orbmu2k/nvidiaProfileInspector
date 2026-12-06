@@ -3,6 +3,7 @@ using nvidiaProfileInspector.Common.Meta;
 using nvidiaProfileInspector.Native.NVAPI2;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace nvidiaProfileInspector.Common
@@ -614,6 +615,62 @@ namespace nvidiaProfileInspector.Common
             }
 
             return !string.IsNullOrEmpty(csnDescription) ? csnDescription : refsDescription;
+        }
+
+        // Resolves a user supplied setting identifier (raw id, setting name, or one of the
+        // alternate names) without building the full SettingMeta/value lists.
+        public bool TryResolveSettingId(string settingText, out uint settingId)
+        {
+            settingId = 0;
+            if (string.IsNullOrWhiteSpace(settingText))
+                return false;
+
+            var text = settingText.Trim();
+
+            if (TryParseSettingId(text, out settingId))
+                return true;
+
+            var settingIds = GetSettingIds();
+
+            foreach (var id in settingIds)
+            {
+                if (string.Equals(GetSettingName(id), text, StringComparison.OrdinalIgnoreCase))
+                {
+                    settingId = id;
+                    return true;
+                }
+            }
+
+            foreach (var id in settingIds)
+            {
+                var alternateNames = GetAlternateNames(id);
+                if (string.IsNullOrEmpty(alternateNames))
+                    continue;
+
+                foreach (var candidate in alternateNames.Split(new[] { ',', ';', '|' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    if (string.Equals(candidate.Trim(), text, StringComparison.OrdinalIgnoreCase))
+                    {
+                        settingId = id;
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        public static bool TryParseSettingId(string text, out uint settingId)
+        {
+            settingId = 0;
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            text = text.Trim();
+            if (text.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
+                return uint.TryParse(text.Substring(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out settingId);
+
+            return uint.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out settingId);
         }
     }
 }

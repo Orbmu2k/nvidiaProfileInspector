@@ -41,6 +41,12 @@ namespace nvidiaProfileInspector
 
         protected override async void OnStartup(StartupEventArgs e)
         {
+            if (Cli.CliCommandLine.IsCliInvocation(e.Args))
+            {
+                RunCliCommandLine(e.Args);
+                return;
+            }
+
             var startupOptions = ParseStartupOptions(e.Args);
 
             RegisterUnhandledExceptionHandlers();
@@ -132,6 +138,36 @@ namespace nvidiaProfileInspector
 
             InitializeBootstrapper();
             HandleImportArguments(startupOptions);
+        }
+
+        private void RunCliCommandLine(IEnumerable<string> args)
+        {
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+            var arguments = args?.ToArray() ?? Array.Empty<string>();
+            var useMockDriver = HasArgument(arguments, "-mock");
+
+            if (!useMockDriver &&
+                !(NvapiDrsWrapper.Instance.NvAPI_Initialize != null && NvapiDrsWrapper.Instance.SYS_GetDriverAndBranchVersion != null))
+            {
+                Cli.CliRunner.WriteError("Error: No compatible NVIDIA driver was detected on this system.");
+                Environment.Exit(2);
+                return;
+            }
+
+            try
+            {
+                InitializeBootstrapper();
+                var exitCode = Cli.CliRunner.Run(arguments, _bootstrapper);
+                _bootstrapper?.Dispose();
+                _bootstrapper = null;
+                Environment.Exit(exitCode);
+            }
+            catch (Exception ex)
+            {
+                Cli.CliRunner.WriteError("Error: " + ex.Message);
+                Environment.Exit(2);
+            }
         }
 
         private bool TryAcquireSingleInstanceMutex()

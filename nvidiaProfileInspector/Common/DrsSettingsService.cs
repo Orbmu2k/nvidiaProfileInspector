@@ -651,6 +651,109 @@ namespace nvidiaProfileInspector.Common
             return $"{application.appName}|{application.fileInFolder}|{application.userFriendlyName}|{application.launcher}";
         }
 
+        public bool ProfileExists(string profileName)
+        {
+            if (string.IsNullOrEmpty(profileName))
+                return true;
+
+            return DrsSession((hSession) => GetProfileHandle(hSession, profileName) != IntPtr.Zero);
+        }
+
+        public bool TryResolveSettingId(string settingText, out uint settingId)
+        {
+            return meta.TryResolveSettingId(settingText, out settingId);
+        }
+
+        // Returns the effective value of a setting in a profile. Settings that are not set
+        // in the profile are reported with their metadata default and a NotAssigned state.
+        public SettingItem GetSettingItem(string profileName, uint settingId)
+        {
+            var item = DrsSession((hSession) =>
+            {
+                var hProfile = GetProfileHandle(hSession, profileName);
+                if (hProfile == IntPtr.Zero)
+                    throw new NvapiException("DRS_FindProfileByName", NvAPI_Status.NVAPI_PROFILE_NOT_FOUND);
+
+                var setting = ReadSetting(hSession, hProfile, settingId);
+                if (setting == null)
+                    return CreateSettingItem(new NVDRS_SETTING { settingId = settingId }, useDefault: true);
+
+                return CreateSettingItem(setting.Value);
+            });
+
+            item.SettingId = settingId;
+            return item;
+        }
+
+        // Lists only the settings that are actually active in the profile (predefined or user
+        // defined). Fast, because it enumerates the profile instead of every known setting id.
+        public List<SettingItem> GetAssignedSettings(string profileName)
+        {
+            return DrsSession((hSession) =>
+            {
+                var hProfile = GetProfileHandle(hSession, profileName);
+                if (hProfile == IntPtr.Zero)
+                    throw new NvapiException("DRS_FindProfileByName", NvAPI_Status.NVAPI_PROFILE_NOT_FOUND);
+
+                return GetProfileSettings(hSession, hProfile)
+                    .Where(_ => _.settingLocation == NVDRS_SETTING_LOCATION.NVDRS_CURRENT_PROFILE_LOCATION)
+                    .Select(_ => CreateSettingItem(_))
+                    .Where(_ => _.State == SettingState.UserdefinedSetting || _.State == SettingState.NvidiaSetting)
+                    .OrderBy(_ => _.SettingText, StringComparer.InvariantCultureIgnoreCase)
+                    .ThenBy(_ => _.GroupName, StringComparer.InvariantCultureIgnoreCase)
+                    .ToList();
+            });
+        }
+
+        // Full catalog for a profile: every known setting id plus any active setting that is
+        // not part of the known metadata sources.
+        public List<SettingItem> GetAllSettings(string profileName)
+        {
+            var applications = new Dictionary<string, string>();
+            return GetSettingsForProfile(profileName, true, ref applications);
+        }
+
+        // Parses a value against the setting's resolved type and stores it. Unlike
+        // StoreSettingsToProfile this rejects input that would silently become 0.
+        public void SetSettingValue(string profileName, uint settingId, string value)
+        {
+            var settingMeta = meta.GetSettingMeta(settingId);
+            var settingType = settingMeta.SettingType ?? NVDRS_SETTING_TYPE.NVDRS_DWORD_TYPE;
+
+            if (!IsValidSettingValue(settingMeta, settingType, value))
+            {
+                throw new ArgumentException(
+                    $"Value '{value}' is not valid for setting 0x{settingId:X8} ({settingType}). " +
+                    "Use a raw value (0x3C or 60) or one of the setting's known value names.");
+            }
+
+            StoreSettingsToProfile(profileName, new List<KeyValuePair<uint, string>>
+            {
+                new KeyValuePair<uint, string>(settingId, value)
+            });
+        }
+
+        private static bool IsValidSettingValue(SettingMeta settingMeta, NVDRS_SETTING_TYPE settingType, string value)
+        {
+            switch (settingType)
+            {
+                case NVDRS_SETTING_TYPE.NVDRS_DWORD_TYPE:
+                    return DrsUtil.TryParseDwordSettingValue(settingMeta, value, out _);
+
+                case NVDRS_SETTING_TYPE.NVDRS_QWORD_TYPE:
+                    return DrsUtil.TryParseQwordSettingValue(settingMeta, value, out _);
+
+                case NVDRS_SETTING_TYPE.NVDRS_WSTRING_TYPE:
+                    return !string.IsNullOrEmpty(value);
+
+                case NVDRS_SETTING_TYPE.NVDRS_BINARY_TYPE:
+                    return DrsUtil.ParseBinarySettingValue(settingMeta, value) != null;
+
+                default:
+                    return false;
+            }
+        }
+
     }
 
 }

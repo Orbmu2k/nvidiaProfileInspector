@@ -115,6 +115,38 @@ nvidiaProfileInspector.exe -silentImport ".\ProfileA.nip" ".\ProfileB.nip"
 nvidiaProfileInspector.exe -exportCustomized
 ```
 
+### Profile and setting commands
+
+The executable can also run headless to list profiles, inspect settings, and read or
+change individual settings from a script or terminal. Run it elevated for commands that
+write to the driver profile database.
+
+| Command | Description |
+| --- | --- |
+| `-listProfiles` | Lists all profile names. Use `GLOBAL` for the global driver profile. |
+| `-listSettings <profile> [--all]` | Lists the settings active in a profile. `--all` includes every known setting. |
+| `-getSetting <profile> <setting>` | Prints a setting's effective value. |
+| `-setSetting <profile> <setting> <value>` | Writes a value to a setting and saves the profile. |
+| `-resetSetting <profile> <setting>` | Restores the setting to its NVIDIA/default value. |
+| `-deleteSetting <profile> <setting>` | Removes a user-defined setting from the profile. |
+
+`<setting>` accepts a raw setting id (`0x10F9DC81` or decimal) or a setting name
+(`Frame Rate Limiter`). For `-setSetting` the value is the last argument, so
+multi-word setting names do not need quoting; quote values that contain spaces.
+`--json` produces machine-readable output for the listing and get commands.
+
+Examples:
+
+```powershell
+nvidiaProfileInspector.exe -listProfiles
+nvidiaProfileInspector.exe -listSettings "GLOBAL"
+nvidiaProfileInspector.exe -getSetting "GLOBAL" "Frame Rate Limiter"
+nvidiaProfileInspector.exe -setSetting "GLOBAL" "Frame Rate Limiter" 0x0000003C
+nvidiaProfileInspector.exe -getSetting "GLOBAL" 0x10834F81 --json
+```
+
+Exit codes: `0` success, `1` usage error, `2` runtime error.
+
 ## Build From Source
 
 The project is a WPF desktop application targeting .NET Framework 4.8.
