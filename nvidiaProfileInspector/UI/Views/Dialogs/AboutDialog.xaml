@@ -4,8 +4,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="clr-namespace:nvidiaProfileInspector.Languages"
     xmlns:vm="clr-namespace:nvidiaProfileInspector.UI.ViewModels"
-    Title="About NVIDIA PROFILE INSPECTOR"
+    Title="{loc:Translate AboutTitle}"
     Width="820"
     Height="Auto"
     MinWidth="760"
@@ -61,7 +62,7 @@
                     FontSize="18"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource TextPrimaryBrush}"
-                    Text="About" />
+                    Text="{loc:Translate About}" />
 
                 <StackPanel
                     Grid.Column="1"
@@ -72,7 +73,7 @@
                     <Button
                         Click="Close_Click"
                         Style="{StaticResource CloseWindowButtonStyle}"
-                        ToolTip="Close">
+                        ToolTip="{loc:Translate Close}">
                         <Path
                             Width="10"
                             Height="10"
@@ -119,7 +120,7 @@
                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                 Text="NVIDIA PROFILE INSPECTOR" />
                             <StackPanel Margin="0,6,0,0" Orientation="Horizontal">
-                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="Version " />
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" Text="{loc:Translate VersionLabel}" />
                                 <TextBlock
                                     FontWeight="SemiBold"
                                     Foreground="{DynamicResource NvidiaGreenBrush}"
@@ -132,7 +133,7 @@
                                 HorizontalAlignment="Left"
                                 Command="{Binding OpenGitHubRepositoryCommand}"
                                 Style="{StaticResource LinkButtonStyle}"
-                                ToolTip="Open GitHub repository">
+                                ToolTip="{loc:Translate OpenRepository}">
                                 <TextBlock
                                     FontSize="11"
                                     Foreground="{DynamicResource TextSecondaryBrush}"
@@ -155,7 +156,7 @@
                             FontSize="11"
                             FontWeight="Bold"
                             Foreground="{DynamicResource TextSecondaryBrush}"
-                            Text="UPDATES" />
+                            Text="{loc:Translate UpdatesSection}" />
 
                         <Grid Margin="0,14,0,0">
                             <Grid.ColumnDefinitions>
@@ -173,7 +174,7 @@
                                 Margin="0,0,14,8"
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                Text="Channel" />
+                                Text="{loc:Translate ChannelLabel}" />
                             <ComboBox
                                 Grid.Row="0"
                                 Grid.Column="1"
@@ -188,7 +189,7 @@
                                 Margin="0,10,14,0"
                                 VerticalAlignment="Center"
                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                Text="Latest" />
+                                Text="{loc:Translate LatestLabel}" />
                             <TextBlock
                                 Grid.Row="1"
                                 Grid.Column="1"
@@ -206,7 +207,7 @@
                             <TextBlock
                                 FontSize="12"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
-                                Text="Check for available updates on startup" />
+                                Text="{loc:Translate CheckUpdatesStartup}" />
                         </CheckBox>
 
                         <Border
@@ -242,21 +243,21 @@
                                 MinWidth="96"
                                 Margin="0,0,8,0"
                                 Command="{Binding CheckForUpdateCommand}"
-                                Content="Check Now"
+                                Content="{loc:Translate CheckNow}"
                                 Style="{StaticResource DarkButtonStyle}" />
                             <Button
                                 MinWidth="126"
                                 Command="{Binding InstallUpdateCommand}"
-                                Content="Install Update"
+                                Content="{loc:Translate InstallUpdate}"
                                 IsEnabled="{Binding CanInstallUpdate}"
                                 Style="{StaticResource AccentButtonStyle}" />
                             <Button
                                 MinWidth="96"
                                 Margin="8,0,0,0"
                                 Command="{Binding OpenGitHubCommand}"
-                                Content="Releases"
+                                Content="{loc:Translate Releases}"
                                 Style="{StaticResource DarkButtonStyle}"
-                                ToolTip="Open GitHub releases" />
+                                ToolTip="{loc:Translate OpenReleases}" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -275,7 +276,7 @@
                     FontSize="11"
                     FontWeight="Bold"
                     Foreground="{DynamicResource TextSecondaryBrush}"
-                    Text="CONTRIBUTORS" />
+                    Text="{loc:Translate ContributorsSection}" />
 
                 <ScrollViewer
                     Grid.Row="1"
@@ -333,7 +334,7 @@
                                             Command="{Binding DataContext.OpenContributorProfileCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding ProfileUrl}"
                                             Style="{StaticResource IconButtonStyle}"
-                                            ToolTip="View Profile">
+                                            ToolTip="{loc:Translate ViewProfile}">
                                             <Path
                                                 Width="16"
                                                 Height="16"
@@ -361,7 +362,7 @@
                             FontSize="11"
                             FontWeight="Bold"
                             Foreground="{DynamicResource TextSecondaryBrush}"
-                            Text="STARTUP" />
+                            Text="{loc:Translate StartupSection}" />
 
                         <CheckBox
                             Margin="0,12,0,0"
@@ -370,7 +371,7 @@
                             <TextBlock
                                 FontSize="12"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
-                                Text="Disable splash screen on startup" />
+                                Text="{loc:Translate DisableSplashStartup}" />
                         </CheckBox>
                     </StackPanel>
                 </Border>
@@ -388,7 +389,7 @@
                 MinWidth="100"
                 HorizontalAlignment="Right"
                 Click="Close_Click"
-                Content="Close"
+                Content="{loc:Translate Close}"
                 Style="{StaticResource AccentButtonStyle}" />
         </Border>
     </Grid>

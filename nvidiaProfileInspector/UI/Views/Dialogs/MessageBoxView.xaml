@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:loc="clr-namespace:nvidiaProfileInspector.Languages"
     Title="{Binding Title}"
     Width="400"
     Height="Auto"
@@ -52,7 +53,7 @@
                     <Button
                         Command="{Binding CancelCommand}"
                         Style="{StaticResource CloseWindowButtonStyle}"
-                        ToolTip="Close">
+                        ToolTip="{loc:Translate Close}">
                         <Path
                             Width="10"
                             Height="10"
@@ -111,7 +112,7 @@
                     Command="{Binding OKCommand}"
                     Content="OK"
                     Style="{StaticResource AccentButtonStyle}"
-                    ToolTip="Confirm action"
+                    ToolTip="{loc:Translate MessageConfirmAction}"
                     Visibility="{Binding Buttons, Converter={StaticResource MessageBoxButtonToVisibilityConverter}, ConverterParameter=OK}" />
 
                 <!--  Yes Button  -->
@@ -119,9 +120,9 @@
                     MinWidth="80"
                     Margin="8,0,0,0"
                     Command="{Binding YesCommand}"
-                    Content="Yes"
+                    Content="{loc:Translate Yes}"
                     Style="{StaticResource AccentButtonStyle}"
-                    ToolTip="Confirm yes"
+                    ToolTip="{loc:Translate MessageConfirmYes}"
                     Visibility="{Binding Buttons, Converter={StaticResource MessageBoxButtonToVisibilityConverter}, ConverterParameter=Yes}" />
 
                 <!--  No Button  -->
@@ -130,9 +131,9 @@
                     MinWidth="80"
                     Margin="8,0,0,0"
                     Command="{Binding NoCommand}"
-                    Content="No"
+                    Content="{loc:Translate No}"
                     Style="{StaticResource DarkButtonStyle}"
-                    ToolTip="Confirm no"
+                    ToolTip="{loc:Translate MessageConfirmNo}"
                     Visibility="{Binding Buttons, Converter={StaticResource MessageBoxButtonToVisibilityConverter}, ConverterParameter=No}" />
 
                 <!--  Cancel Button  -->
@@ -141,9 +142,9 @@
                     MinWidth="80"
                     Margin="8,0,0,0"
                     Command="{Binding CancelCommand}"
-                    Content="Cancel"
+                    Content="{loc:Translate Cancel}"
                     Style="{StaticResource DarkButtonStyle}"
-                    ToolTip="Cancel action"
+                    ToolTip="{loc:Translate MessageCancelAction}"
                     Visibility="{Binding Buttons, Converter={StaticResource MessageBoxButtonToVisibilityConverter}, ConverterParameter=Cancel}" />
             </StackPanel>
         </Border>

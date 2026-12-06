@@ -70,6 +70,7 @@ namespace nvidiaProfileInspector
                 Resources["SearchableComboBoxPopupAnimation"] = PopupAnimation.None;
             }
 
+            Languages.LocalizationManager.Initialize();
             ShowStartupSplashScreen();
             //await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle); // Ensure UI is responsive
             //await System.Threading.Tasks.Task.Delay(15000); // Allow splash screen to be visible for a moment

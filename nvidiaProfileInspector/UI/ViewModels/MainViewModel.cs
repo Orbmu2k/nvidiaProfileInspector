@@ -1145,7 +1145,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 _settingService.StoreSettingsToProfile(_currentProfile, settingsToStore);
                 AddModifiedProfileToCache(_currentProfile, _scannerService.UserProfiles.Contains(_currentProfile));
                 RefreshCurrentProfile();
-                ShowSnackbar("Settings applied successfully.", "Success");
+                ShowSnackbar(Languages.LocalizationManager.GetString("SettingsAppliedSuccess"), "Success");
             }
         }
 
@@ -1227,8 +1227,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
         private Task RestoreProfileAsync()
         {
             var result = MessageBoxEx.Show(
-                "Restore profile to NVIDIA driver defaults?",
-                "Restore Profile",
+                Languages.LocalizationManager.GetString("RestoreProfilePrompt"),
+                Languages.LocalizationManager.GetString("RestoreProfileTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -1247,7 +1247,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
                 RefreshCurrentProfile();
 
-                ShowSnackbar($"Profile successfully restored to driver defaults!", "Success");
+                ShowSnackbar(Languages.LocalizationManager.GetString("RestoreProfileSuccess"), "Success");
             }
 
             return Task.CompletedTask;
@@ -1260,13 +1260,14 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         public bool ShowCreateProfileDialog(string nameProposal, string applicationName = null)
         {
-            var dialog = new Views.Dialogs.InputDialog("Create Profile",
-            "Enter a unique name for your new custom driver profile.",
+            var dialog = new Views.Dialogs.InputDialog(
+            Languages.LocalizationManager.GetString("InputCreateProfileTitle"),
+            Languages.LocalizationManager.GetString("InputCreateProfilePrompt"),
             nameProposal ?? "", false, (val) =>
             {
-                if (string.IsNullOrWhiteSpace(val)) return "Expected is a unique profile name.";
+                if (string.IsNullOrWhiteSpace(val)) return Languages.LocalizationManager.GetString("InputExpectedUniqueProfile");
                 if (_profileNames.Any(p => p.ProfileName.Equals(val, StringComparison.OrdinalIgnoreCase)))
-                    return "Profile name must be unique.";
+                    return Languages.LocalizationManager.GetString("InputProfileMustBeUnique");
                 return null;
             });
             dialog.Owner = App.Current.MainWindow;
@@ -1292,8 +1293,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
         private Task DeleteProfileAsync()
         {
             var result = MessageBoxEx.Show(
-                $"Really delete this profile?\r\n\r\nNote: NVIDIA predefined profiles can not be restored until next driver installation!",
-                "Delete Profile",
+                Languages.LocalizationManager.GetString("DeleteProfilePrompt"),
+                Languages.LocalizationManager.GetString("DeleteProfileTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -1306,7 +1307,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
                     RemoveModifiedProfileFromCache(deletedProfileName);
                     RefreshProfilesCombo(null);
                     SetCurrentProfile(DrsSettingsService.GlobalProfileName, forceNotify: true);
-                    ShowSnackbar("Profile successfully deleted.", "Success");
+                    ShowSnackbar(Languages.LocalizationManager.GetString("DeleteProfileSuccess"), "Success");
                 }
                 catch (Exception ex)
                 {
@@ -1324,15 +1325,16 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         public void AddApplication()
         {
-            var dialog = new Views.Dialogs.InputDialog("Add Application",
-            "To link a new application, enter its filename (e.g. game.exe), relative path, or UWP ID. If you need to link a specific file location, use the browse button for an absolute path.",
+            var dialog = new Views.Dialogs.InputDialog(
+            Languages.LocalizationManager.GetString("InputAddApplicationTitle"),
+            Languages.LocalizationManager.GetString("InputAddApplicationPrompt"),
             "", true, (val) =>
             {
-                if (string.IsNullOrWhiteSpace(val)) 
-                    return "Expected a filename, relative path, UWP ID, or absolute path.";
+                if (string.IsNullOrWhiteSpace(val))
+                    return Languages.LocalizationManager.GetString("InputExpectedAppPath");
 
                 if (Applications.Any(_ => _.Name.Equals(NormalizeNvidiaAppPath(val), StringComparison.InvariantCultureIgnoreCase)))
-                    return "Application already exists in this profile.";
+                    return Languages.LocalizationManager.GetString("InputAppExists");
 
                 string findFileStr = "FindFile=";
                 int findFileIndex = val.IndexOf(findFileStr, StringComparison.OrdinalIgnoreCase);
@@ -1341,7 +1343,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
                     string appName = val.Substring(0, findFileIndex).Trim().Trim('"');
                     string findFile = val.Substring(findFileIndex + findFileStr.Length).Trim().Trim('"');
                     if (string.IsNullOrWhiteSpace(appName) || string.IsNullOrWhiteSpace(findFile))
-                        return "Expected a valid filename and FindFile string.";
+                        return Languages.LocalizationManager.GetString("InputExpectedFindFile");
                 }
                 return null;
             });
@@ -1360,7 +1362,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
                         string findFile = dialog.InputValue.Substring(findFileIndex + findFileStr.Length).Trim().Trim('"');
                         if (string.IsNullOrWhiteSpace(appName) || string.IsNullOrWhiteSpace(findFile))
                         {
-                            OnShowError?.Invoke("Invalid application name or FindFile string.");
+                            OnShowError?.Invoke(Languages.LocalizationManager.GetString("InvalidAppFindFile"));
                             return;
                         }
                         _settingService.AddApplication(_currentProfile, appName, findFile);
@@ -1378,9 +1380,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
                     {
                         var profileName = _settingService.GetProfileNameByExeName(dialog.InputValue);
                         if (!string.IsNullOrWhiteSpace(profileName))
-                            OnShowError?.Invoke($"Application already in use by profile '{profileName}'");
+                            OnShowError?.Invoke(string.Format(Languages.LocalizationManager.GetString("ApplicationInUseFormat"), profileName));
                         else
-                            OnShowError?.Invoke("Application already in use by other profile");
+                            OnShowError?.Invoke(Languages.LocalizationManager.GetString("ApplicationInUseOtherProfile"));
                     }
                     else
                         OnShowError?.Invoke(ex.Message);
@@ -1393,8 +1395,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
             if (app != null)
             {
                 var result = MessageBoxEx.Show(
-                    $"Remove application '{app.Name}' from profile?",
-                    "Remove Application",
+                    string.Format(Languages.LocalizationManager.GetString("RemoveApplicationPromptFormat"), app.Name),
+                    Languages.LocalizationManager.GetString("RemoveApplicationTitle"),
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
@@ -1411,7 +1413,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.SaveFileDialog
             {
                 DefaultExt = "*.nip",
-                Filter = "NVIDIA PROFILE INSPECTOR Profiles|*.nip",
+                Filter = $"{Languages.LocalizationManager.GetString("NvidiaProfilesFilter")}|*.nip",
                 FileName = ProfileExportFileNames.ForCurrentProfile(_currentProfile)
             };
 
@@ -1419,7 +1421,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             {
                 var profiles = new List<string> { _currentProfile };
                 _importService.ExportProfiles(profiles, dialog.FileName, includePredefined);
-                ShowSnackbar("Current Profile exported successfully!", "Success");
+                ShowSnackbar(Languages.LocalizationManager.GetString("CurrentProfileExported"), "Success");
             }
         }
 
@@ -1427,14 +1429,14 @@ namespace nvidiaProfileInspector.UI.ViewModels
         {
             if (IsScanning)
             {
-                ShowSnackbar("Waiting for the modified profiles scan to finish...", "Information");
+                ShowSnackbar(Languages.LocalizationManager.GetString("WaitModifiedProfilesScan"), "Information");
                 await WaitForActiveScanAsync();
             }
 
             var dialog = new Microsoft.Win32.SaveFileDialog
             {
                 DefaultExt = "*.nip",
-                Filter = "NVIDIA PROFILE INSPECTOR Profiles|*.nip",
+                Filter = $"{Languages.LocalizationManager.GetString("NvidiaProfilesFilter")}|*.nip",
                 FileName = ProfileExportFileNames.ForAllCustomizedProfiles()
             };
 
@@ -1450,7 +1452,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 else
                     _importService.ExportAllCustomizedProfiles(dialog.FileName);
 
-                ShowSnackbar("All customized profiles exported successfully!", "Success");
+                ShowSnackbar(Languages.LocalizationManager.GetString("CustomizedProfilesExported"), "Success");
             }
         }
 
@@ -1459,14 +1461,14 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.SaveFileDialog
             {
                 DefaultExt = "*.txt",
-                Filter = "NVIDIA Text Files|*.txt",
+                Filter = Languages.LocalizationManager.GetString("NvidiaTextFilesFilter"),
                 FileName = ProfileExportFileNames.ForNvidiaTextProfiles()
             };
 
             if (dialog.ShowDialog() == true)
             {
                 _importService.ExportAllProfilesToNvidiaTextFile(dialog.FileName);
-                ShowSnackbar("All profiles exported in NVIDIA text format!", "Success");
+                ShowSnackbar(Languages.LocalizationManager.GetString("NvidiaTextProfilesExported"), "Success");
             }
         }
 
@@ -1475,7 +1477,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 DefaultExt = "*.nip",
-                Filter = "NVIDIA PROFILE INSPECTOR Profiles|*.nip"
+                Filter = $"{Languages.LocalizationManager.GetString("NvidiaProfilesFilter")}|*.nip"
             };
 
             if (dialog.ShowDialog() == true)
@@ -1493,7 +1495,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             }
             catch (Exception ex)
             {
-                OnShowError?.Invoke($"Import Error: {ex.Message}");
+                OnShowError?.Invoke(string.Format(Languages.LocalizationManager.GetString("ImportErrorFormat"), ex.Message));
                 return ex.Message;
             }
         }
@@ -1516,7 +1518,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             }
             catch (Exception ex)
             {
-                OnShowError?.Invoke($"Import Error: {ex.Message}");
+                OnShowError?.Invoke(string.Format(Languages.LocalizationManager.GetString("ImportErrorFormat"), ex.Message));
                 return ex.Message;
             }
         }
@@ -1540,7 +1542,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 DefaultExt = "*.nip",
-                Filter = "NVIDIA PROFILE INSPECTOR Profiles|*.nip",
+                Filter = $"{Languages.LocalizationManager.GetString("NvidiaProfilesFilter")}|*.nip",
                 Multiselect = true
             };
 
@@ -1548,9 +1550,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
             {
                 var report = ImportFiles(dialog.FileNames);
                 if (string.IsNullOrEmpty(report))
-                    ShowSnackbar("Profile(s) successfully imported!", "Success");
+                    ShowSnackbar(Languages.LocalizationManager.GetString("ProfilesImportSuccess"), "Success");
                 else
-                    ShowSnackbar($"Some profile(s) could not imported!\r\n\r\n{report}", "Warning");
+                    ShowSnackbar(string.Format(Languages.LocalizationManager.GetString("ImportWarningsFormat"), report), "Warning");
             }
         }
 
@@ -1559,7 +1561,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 DefaultExt = "*.nip",
-                Filter = "NVIDIA PROFILE INSPECTOR Profiles|*.nip",
+                Filter = $"{Languages.LocalizationManager.GetString("NvidiaProfilesFilter")}|*.nip",
                 Multiselect = true
             };
 
@@ -1579,13 +1581,13 @@ namespace nvidiaProfileInspector.UI.ViewModels
                     RefreshCurrentProfile();
 
                     if (string.IsNullOrEmpty(report))
-                        ShowSnackbar("Imported profile(s) were merged successfully.", "Success");
+                        ShowSnackbar(Languages.LocalizationManager.GetString("ProfilesMergedSuccess"), "Success");
                     else
-                        ShowSnackbar($"Merge completed with warnings:\r\n\r\n{report}", "Warning");
+                        ShowSnackbar(string.Format(Languages.LocalizationManager.GetString("MergeWarningsFormat"), report), "Warning");
                 }
                 catch (Exception ex)
                 {
-                    OnShowError?.Invoke($"Import Error: {ex.Message}");
+                    OnShowError?.Invoke(string.Format(Languages.LocalizationManager.GetString("ImportErrorFormat"), ex.Message));
                 }
             }
         }
@@ -1595,7 +1597,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
                 DefaultExt = "*.txt",
-                Filter = "NVIDIA Text Files|*.txt"
+                Filter = Languages.LocalizationManager.GetString("NvidiaTextFilesFilter")
             };
 
             if (dialog.ShowDialog() == true)
@@ -1604,11 +1606,11 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 {
                     _importService.ImportAllProfilesFromNvidiaTextFile(dialog.FileName);
                     RefreshCurrentProfile();
-                    ShowSnackbar("All profiles imported successfully!", "Success");
+                    ShowSnackbar(Languages.LocalizationManager.GetString("AllProfilesImportedSuccess"), "Success");
                 }
                 catch (Exception ex)
                 {
-                    OnShowError?.Invoke($"Import Error: {ex.Message}");
+                    OnShowError?.Invoke(string.Format(Languages.LocalizationManager.GetString("ImportErrorFormat"), ex.Message));
                 }
             }
         }
@@ -1671,7 +1673,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             _settingService.ResetValue(_currentProfile, selectedSettingId, out removeFromModified);
             RefreshCurrentProfile();
 
-            ShowSnackbar($"\"{settingName}\" restored to NVIDIA default.", "Success");
+            ShowSnackbar(string.Format(Languages.LocalizationManager.GetString("SettingRestoredFormat"), settingName), "Success");
         }
 
         private void CopySettingsToClipboard()
@@ -1687,7 +1689,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             }
 
             Clipboard.SetText(sb.ToString());
-            ShowSnackbar("Settings copied to clipboard!", "Success");
+            ShowSnackbar(Languages.LocalizationManager.GetString("SettingsCopied"), "Success");
         }
 
         // Double-click on a setting name copies its setting id to the clipboard.
@@ -1699,7 +1701,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             try
             {
                 Clipboard.SetText(item.SettingIdHex);
-                ShowSnackbar($"Setting ID {item.SettingIdHex} copied to clipboard.", "Success");
+                ShowSnackbar(string.Format(Languages.LocalizationManager.GetString("SettingIdCopiedFormat"), item.SettingIdHex), "Success");
             }
             catch
             {
@@ -2024,15 +2026,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
         private void ShowCustomSettingsOverrideInfo()
         {
             MessageBoxEx.Show(
-                "CustomSettingNames.xml is being loaded from the application directory instead of the embedded default resource.\r\n\r\n" +
-                "This usually means the custom setting metadata has been overridden locally. That can be intentional, but it also means names, groups, descriptions, and values may be older than the build you are running.\r\n\r\n" +
-                "Possible consequences:\r\n" +
-                "- outdated or mismatched setting names\r\n" +
-                "- stale descriptions or value labels\r\n" +
-                "- missing newly embedded settings or metadata fixes\r\n" +
-                "- grouping differences compared to the embedded defaults\r\n\r\n" +
-                "If that is not intended, remove or rename the external CustomSettingNames.xml in the app folder so the embedded resource is used again.",
-                "Custom Settings Override",
+                Languages.LocalizationManager.GetString("CustomSettingsOverrideMessage"),
+                Languages.LocalizationManager.GetString("CustomSettingsOverrideTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
