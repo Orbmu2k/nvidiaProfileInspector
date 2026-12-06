@@ -2,6 +2,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
 {
     using nvidiaProfileInspector.Common;
     using nvidiaProfileInspector.Common.CustomSettings;
+    using nvidiaProfileInspector.Languages;
     using nvidiaProfileInspector.TinyIoc;
     using System;
     using System.Collections.Generic;
@@ -46,7 +47,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             _scannerService = scannerService;
             _referenceSettings = referenceSettings;
 
-            Title = $"Bit Value Editor - {settingName}";
+            Title = string.Format(LocalizationManager.GetString("BitEditorTitleFormat"), settingName);
 
             if (_scannerService == null)
                 LoadDesignTimeData();
@@ -389,11 +390,11 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 // Note: This would need the current profile from MainViewModel
                 // For now, just update the display
                 OnValueChanged?.Invoke(_currentValue);
-                StatusMessage = "Value applied to profile.";
+                StatusMessage = LocalizationManager.GetString("BitValueApplied");
             }
             catch (Exception ex)
             {
-                StatusMessage = $"Error: {ex.Message}";
+                StatusMessage = string.Format(LocalizationManager.GetString("ErrorPrefix"), ex.Message);
                 OnShowMessage?.Invoke(StatusMessage);
             }
         }
@@ -410,7 +411,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             }
 
             if (!string.IsNullOrWhiteSpace(GamePath))
-                StatusMessage = "Game executable not found.";
+                StatusMessage = LocalizationManager.GetString("BitGameNotFound");
         }
     }
 
