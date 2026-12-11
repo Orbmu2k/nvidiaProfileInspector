@@ -71,6 +71,10 @@
                 MaxDropDownHeight="320"
                 SelectionChanged="FontSelectionChanged"
                 Style="{StaticResource DarkComboBoxStyle}" />
+            <Label
+                Padding="0,0,0,4"
+                Content="Live preview"
+                Foreground="{DynamicResource TextSecondaryBrush}" />
             <Border
                 Padding="16"
                 Background="{DynamicResource Layer2BackgroundBrush}"
