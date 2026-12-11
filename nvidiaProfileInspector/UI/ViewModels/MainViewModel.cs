@@ -1715,15 +1715,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 setting.RefreshDisplayName();
         }
 
-        // Monospace column alignment only makes sense once the setting id is shown in the
-        // list, so the font switches together with that option (settings list + value list).
         private void ApplySettingsFontFamily()
         {
-            if (Application.Current == null)
-                return;
-
-            Application.Current.Resources["SettingsFontFamily"] =
-                new FontFamily(_showSettingIdInName ? "Consolas" : "Segoe UI Variable Text, Segoe UI");
+            App.Bootstrapper?.Resolve<ThemeManager>().ApplySettingsFontFamily(_showSettingIdInName);
         }
 
         private void ToggleDevMode()

@@ -538,6 +538,25 @@ namespace nvidiaProfileInspector.UI.Views
             return null;
         }
 
+        private void FontSettings_Click(object sender, RoutedEventArgs e)
+        {
+            _viewModel.IsAppearanceMenuOpen = false;
+
+            var dialog = new FontSettingsDialog(_themeManager.CurrentFontFamily, _themeManager.CurrentFontSize);
+            dialog.Owner = this;
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                _themeManager.SetFont(dialog.SelectedFontFamily, dialog.SelectedFontSize);
+            }
+            catch (Exception ex)
+            {
+                MessageBoxViewModel.Show($"Error saving font settings: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void ExportButton_Click(object sender, RoutedEventArgs e)
         {
             var items = new List<ActionCardsDialog.ActionCardItem>

@@ -50,7 +50,7 @@
             Grid.Row="0"
             Padding="24,12,0,0"
             Background="Transparent">
-            <Grid Height="32">
+            <Grid MinHeight="32">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -58,7 +58,7 @@
 
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="18"
+                    FontSize="{DynamicResource AppFontSize18}"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource TextPrimaryBrush}"
                     Text="About" />
@@ -114,7 +114,7 @@
 
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock
-                                FontSize="20"
+                                FontSize="{DynamicResource AppFontSize20}"
                                 FontWeight="Bold"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                 Text="NVIDIA PROFILE INSPECTOR" />
@@ -134,7 +134,7 @@
                                 Style="{StaticResource LinkButtonStyle}"
                                 ToolTip="Open GitHub repository">
                                 <TextBlock
-                                    FontSize="11"
+                                    FontSize="{DynamicResource AppFontSize11}"
                                     Foreground="{DynamicResource TextSecondaryBrush}"
                                     Text="github.com/Orbmu2k/nvidiaProfileInspector"
                                     TextDecorations="Underline" />
@@ -152,7 +152,7 @@
                     CornerRadius="8">
                     <StackPanel>
                         <TextBlock
-                            FontSize="11"
+                            FontSize="{DynamicResource AppFontSize11}"
                             FontWeight="Bold"
                             Foreground="{DynamicResource TextSecondaryBrush}"
                             Text="UPDATES" />
@@ -204,7 +204,7 @@
                             Foreground="{DynamicResource TextPrimaryBrush}"
                             IsChecked="{Binding IsAutomaticUpdateCheckEnabled}">
                             <TextBlock
-                                FontSize="12"
+                                FontSize="{DynamicResource AppFontSize12}"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                 Text="Check for available updates on startup" />
                         </CheckBox>
@@ -230,7 +230,7 @@
                                     Stretch="Uniform" />
                                 <TextBlock
                                     Grid.Column="1"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource AppFontSize12}"
                                     Foreground="{DynamicResource TextSecondaryBrush}"
                                     Text="{Binding UpdateStatusText}"
                                     TextWrapping="Wrap" />
@@ -272,7 +272,7 @@
                 <TextBlock
                     Grid.Row="0"
                     Margin="0,0,0,10"
-                    FontSize="11"
+                    FontSize="{DynamicResource AppFontSize11}"
                     FontWeight="Bold"
                     Foreground="{DynamicResource TextSecondaryBrush}"
                     Text="CONTRIBUTORS" />
@@ -317,12 +317,12 @@
 
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock
-                                                FontSize="13"
+                                                FontSize="{DynamicResource AppFontSize13}"
                                                 FontWeight="SemiBold"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="{Binding Name}" />
                                             <TextBlock
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="{Binding Role}"
                                                 TextWrapping="Wrap" />
@@ -358,7 +358,7 @@
                     CornerRadius="8">
                     <StackPanel>
                         <TextBlock
-                            FontSize="11"
+                            FontSize="{DynamicResource AppFontSize11}"
                             FontWeight="Bold"
                             Foreground="{DynamicResource TextSecondaryBrush}"
                             Text="STARTUP" />
@@ -368,7 +368,7 @@
                             Foreground="{DynamicResource TextPrimaryBrush}"
                             IsChecked="{Binding IsSplashScreenDisabled}">
                             <TextBlock
-                                FontSize="12"
+                                FontSize="{DynamicResource AppFontSize12}"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                 Text="Disable splash screen on startup" />
                         </CheckBox>

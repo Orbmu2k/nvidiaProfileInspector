@@ -13,10 +13,10 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="12,4" />
         <Setter Property="Margin" Value="0,2,8,2" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{DynamicResource AppFontSize12}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -38,12 +38,12 @@
                                 Stretch="Uniform" />
                             <TextBlock
                                 x:Name="Text"
-                                MaxWidth="160"
+                                MaxWidth="240"
                                 Margin="0,-1,6,0"
                                 VerticalAlignment="Center"
                                 Foreground="{TemplateBinding Foreground}"
                                 Text="{Binding Name}"
-                                TextTrimming="None" />
+                                TextTrimming="CharacterEllipsis" />
 
                         </StackPanel>
                     </Border>
@@ -72,10 +72,10 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="12,4" />
         <Setter Property="Margin" Value="0,2,12,2" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontSize" Value="{DynamicResource AppFontSize12}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Height" Value="24" />
+        <Setter Property="MinHeight" Value="24" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
