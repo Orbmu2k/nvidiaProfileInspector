@@ -44,6 +44,7 @@
         <controls:SearchableComboBox x:Key="SharedValueEditorResource"
                                      Padding="8,4"
                                      FontFamily="{DynamicResource SettingsFontFamily}"
+                                     FontSize="{DynamicResource AppFontSize14}"
                                      HorizontalAlignment="Stretch"
                                      Foreground="{Binding State, Converter={StaticResource StateToColorConverter}, Mode=OneWay}"
                                      behaviors:SettingValueValidationBehavior.Enabled="True"
@@ -115,7 +116,7 @@
             Grid.Row="0"
             Background="{DynamicResource TitleBarBackdropBrush}"
             Cursor=""
-            TitleFontSize="16"
+            TitleFontSize="{DynamicResource AppFontSize16}"
             TitleForeground="{DynamicResource TitleBrush}">
             <controls:TitleBar.Resources>
                 <SolidColorBrush x:Key="Layer1BackgroundBrush" Color="{DynamicResource TitleBarPopupBackgroundColor}" />
@@ -135,18 +136,25 @@
             </controls:TitleBar.IconContent>
 
             <controls:TitleBar.LeftContent>
-                <StackPanel Margin="12,0,0,0" Orientation="Horizontal">
+                <Grid MaxWidth="320" Margin="12,0,0,0">
                     <TextBlock
                         VerticalAlignment="Center"
-                        FontSize="16"
+                        FontSize="{DynamicResource AppFontSize16}"
                         FontWeight="Bold"
                         Foreground="{DynamicResource TitleBrush}"
-                        Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
-                </StackPanel>
+                        Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                        TextTrimming="CharacterEllipsis"
+                        ToolTip="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
+                </Grid>
             </controls:TitleBar.LeftContent>
 
             <controls:TitleBar.CenterContent>
-                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                <Grid MaxWidth="480" Margin="8,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
                     <!--  Global Profile Button  -->
                     <Button
                         x:Name="GlobalProfileButton"
@@ -165,8 +173,9 @@
                     <!--  Profile Selector  -->
                     <controls:SearchableComboBox
                         x:Name="ProfileCombo"
-                        Width="400"
-                        Height="32"
+                        Grid.Column="1"
+                        MaxWidth="400"
+                        MinHeight="32"
                         Margin="0,0,0,0"
                         IsEditable="False"
                         IsSynchronizedWithCurrentItem="False"
@@ -218,6 +227,7 @@
                     <!--  Modified Profiles Selector  -->
                     <controls:SearchableComboBox
                         x:Name="ModifiedProfilesCombo"
+                        Grid.Column="2"
                         Margin="8,0,0,0"
                         ItemsSource="{Binding ModifiedProfiles}"
                         MaxDropDownHeight="500"
@@ -261,7 +271,7 @@
                             </DataTemplate>
                         </controls:SearchableComboBox.ItemTemplate>
                     </controls:SearchableComboBox>
-                </StackPanel>
+                </Grid>
             </controls:TitleBar.CenterContent>
             <controls:TitleBar.RightContent>
                 <StackPanel Orientation="Horizontal">
@@ -338,7 +348,7 @@
                                     <!--  Theme Section  -->
                                     <TextBlock
                                         Margin="6,4,6,4"
-                                        FontSize="10"
+                                        FontSize="{DynamicResource AppFontSize10}"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
                                         Text="THEME" />
@@ -385,7 +395,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Midnight" />
                                         </StackPanel>
@@ -433,7 +443,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Dark" />
                                         </StackPanel>
@@ -481,7 +491,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Slate" />
                                         </StackPanel>
@@ -529,7 +539,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Clean White" />
                                         </StackPanel>
@@ -542,7 +552,7 @@
                                     <!--  Density Section  -->
                                     <TextBlock
                                         Margin="6,4,6,4"
-                                        FontSize="10"
+                                        FontSize="{DynamicResource AppFontSize10}"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
                                         Text="DENSITY" />
@@ -589,7 +599,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Modern" />
                                         </StackPanel>
@@ -637,7 +647,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Compact" />
                                         </StackPanel>
@@ -646,9 +656,23 @@
                                         Height="1"
                                         Margin="6,6"
                                         Background="{DynamicResource ControlBorderBrush}" />
+                                    <Button
+                                        Margin="0,1"
+                                        Padding="6,5"
+                                        HorizontalContentAlignment="Left"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Click="FontSettings_Click"
+                                        Content="Font settings..."
+                                        FontSize="{DynamicResource AppFontSize12}"
+                                        Style="{StaticResource DarkButtonStyle}" />
+                                    <Border
+                                        Height="1"
+                                        Margin="6,6"
+                                        Background="{DynamicResource ControlBorderBrush}" />
                                     <TextBlock
                                         Margin="6,4,6,4"
-                                        FontSize="10"
+                                        FontSize="{DynamicResource AppFontSize10}"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
                                         Text="BACKDROP" />
@@ -696,7 +720,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Glass" />
                                         </StackPanel>
@@ -745,7 +769,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Mica" />
                                         </StackPanel>
@@ -794,7 +818,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Mica Variant" />
                                         </StackPanel>
@@ -843,7 +867,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Acrylic" />
                                         </StackPanel>
@@ -891,7 +915,7 @@
                                             </Border>
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="12"
+                                                FontSize="{DynamicResource AppFontSize12}"
                                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                                 Text="Disabled" />
                                         </StackPanel>
@@ -1001,12 +1025,11 @@
                     BorderThickness="0,0,0,1">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <StackPanel
+                        <WrapPanel
                             Grid.Column="0"
                             Cursor=""
                             Orientation="Horizontal">
@@ -1063,9 +1086,9 @@
                                 IconPath="{DynamicResource IconImport}"
                                 Text="Import"
                                 ToolTip="Import profiles from file" />
-                        </StackPanel>
+                        </WrapPanel>
 
-                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <controls:ActionBarButton
                                 Command="{Binding RefreshCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
@@ -1098,7 +1121,7 @@
                                 FontWeight="Bold"
                                 IconPath="{DynamicResource IconApply}"
                                 Text="Apply Changes"
-                                TextFontSize="11"
+                                TextFontSize="{DynamicResource AppFontSize11}"
                                 ToolTip="Apply all changes and save">
                                 <controls:ActionBarButton.Style>
                                     <Style BasedOn="{StaticResource {x:Type controls:ActionBarButton}}" TargetType="controls:ActionBarButton">
@@ -1256,7 +1279,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Common (CSN)" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1272,7 +1295,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Driver API" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1288,7 +1311,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Driver Constants" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1304,7 +1327,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Reference" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1320,7 +1343,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Predefined Scan" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1336,7 +1359,7 @@
                                             ToolTip="Even if a setting source is off, show its settings when they are active in the current profile (predefined, global, or user value).">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Show active settings from disabled sources"
                                                 TextWrapping="Wrap" />
@@ -1347,7 +1370,7 @@
                                             ToolTip="Allow a setting's name and description to come from sources that are currently disabled.">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Name &amp; description from inactive sources"
                                                 TextWrapping="Wrap" />
@@ -1358,7 +1381,7 @@
                                             ToolTip="Prefix the setting id to the setting name in the list (double-click a name to copy its id).">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Add setting ID to name"
                                                 TextWrapping="Wrap" />
@@ -1382,7 +1405,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Common (CSN)" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1398,7 +1421,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Driver API" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1414,7 +1437,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Driver Constants" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1430,7 +1453,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Reference" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1446,7 +1469,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Predefined Scan" />
                                             </StackPanel>
                                         </CheckBox>
@@ -1462,7 +1485,7 @@
                                             ToolTip="Merge entries with the same value from different sources into one (highest-priority name wins).">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Merge distinct values"
                                                 TextWrapping="Wrap" />
@@ -1474,7 +1497,7 @@
                                             ToolTip="Let the predefined scan (app list) values merge into the matching common values instead of showing as separate rows.">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Add predefined app list to common values"
                                                 TextWrapping="Wrap" />
@@ -1485,7 +1508,7 @@
                                             ToolTip="Prefix the raw value to common (CSN) value names, the way the other sources already show it.">
                                             <TextBlock
                                                 VerticalAlignment="Center"
-                                                FontSize="11"
+                                                FontSize="{DynamicResource AppFontSize11}"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                                 Text="Add raw value to common values"
                                                 TextWrapping="Wrap" />
@@ -1510,7 +1533,7 @@
                                                     Stretch="Uniform" />
                                                 <TextBlock
                                                     VerticalAlignment="Center"
-                                                    FontSize="12"
+                                                    FontSize="{DynamicResource AppFontSize12}"
                                                     Text="Restore defaults" />
                                             </StackPanel>
                                         </Button>
@@ -1533,6 +1556,7 @@
                         <ListBox
                             x:Name="SettingsListView"
                             FontFamily="{DynamicResource SettingsFontFamily}"
+                            FontSize="{DynamicResource AppFontSize14}"
                             behaviors:GridViewColumnResizeBehavior.EnableStarSizing="True"
                             behaviors:GridViewColumnResizeBehavior.HexColumnWidth="200"
                             behaviors:GridViewColumnResizeBehavior.SettingColumnMinWidth="320"
@@ -1606,7 +1630,7 @@
                                                         </Path.RenderTransform>
                                                     </Path>
                                                     <TextBlock
-                                                        FontSize="12"
+                                                        FontSize="{DynamicResource AppFontSize12}"
                                                         FontWeight="Bold"
                                                         Foreground="{DynamicResource NvidiaGreenBrush}"
                                                         Text="{Binding Name}" />
@@ -1786,7 +1810,7 @@
                     <StackPanel>
                         <TextBlock
                             Margin="0,0,0,4"
-                            FontSize="10"
+                            FontSize="{DynamicResource AppFontSize10}"
                             FontWeight="Bold"
                             Foreground="{DynamicResource NvidiaGreenBrush}"
                             Text="DESCRIPTION" />
@@ -1819,7 +1843,7 @@
                             <TextBlock
                                 Margin="0,0,12,0"
                                 VerticalAlignment="Center"
-                                FontSize="11"
+                                FontSize="{DynamicResource AppFontSize11}"
                                 FontWeight="SemiBold"
                                 Foreground="{DynamicResource NvidiaGreenBrush}"
                                 Text="Scanning profiles" />
@@ -1834,7 +1858,7 @@
                             <TextBlock
                                 Grid.Column="2"
                                 VerticalAlignment="Center"
-                                FontSize="11"
+                                FontSize="{DynamicResource AppFontSize11}"
                                 FontWeight="SemiBold"
                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                 Text="{Binding ScanProgressText}" />
@@ -1900,7 +1924,7 @@
                                     Margin="0,0,10,0"
                                     Content="{Binding StatusVersionText}"
                                     Cursor="Arrow"
-                                    FontSize="12"
+                                    FontSize="{DynamicResource AppFontSize12}"
                                     FontWeight="SemiBold"
                                     Foreground="{DynamicResource TextPrimaryBrush}"
                                     IsHitTestVisible="False"

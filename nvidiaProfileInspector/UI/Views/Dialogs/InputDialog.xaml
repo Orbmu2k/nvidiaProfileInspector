@@ -25,7 +25,7 @@
             Grid.Row="0"
             Padding="24,12,0,0"
             Background="Transparent">
-            <Grid Height="32">
+            <Grid MinHeight="32">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -33,7 +33,7 @@
 
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="18"
+                    FontSize="{DynamicResource AppFontSize18}"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource TextPrimaryBrush}"
                     Text="{Binding Title}" />
@@ -71,7 +71,7 @@
             <TextBlock
                 Grid.Row="0"
                 Margin="0,0,0,16"
-                FontSize="14"
+                FontSize="{DynamicResource AppFontSize14}"
                 Foreground="{DynamicResource TextSecondaryBrush}"
                 Text="{Binding Prompt}"
                 TextWrapping="Wrap" />
@@ -87,10 +87,10 @@
             <!--  Validation Error Display  -->
             <TextBlock
                 Grid.Row="2"
-                Height="16"
+                MinHeight="16"
                 Margin="0,4,0,12"
                 HorizontalAlignment="Left"
-                FontSize="12"
+                FontSize="{DynamicResource AppFontSize12}"
                 Foreground="{DynamicResource ErrorBrush}"
                 Text="{Binding (Validation.Errors)[0].ErrorContent, ElementName=InputTextBox}"
                 TextTrimming="CharacterEllipsis" />

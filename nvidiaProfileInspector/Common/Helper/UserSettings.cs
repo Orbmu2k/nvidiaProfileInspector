@@ -34,6 +34,10 @@ namespace nvidiaProfileInspector.Common.Helper
 
         public string Theme { get; set; } = "DarkTheme.xaml";
 
+        public string FontFamily { get; set; } = string.Empty;
+
+        public int FontSize { get; set; } = 14;
+
         public string DisplayDensity { get; set; } = "Modern";
 
         public string Win11BackdropMode { get; set; } = "Default";

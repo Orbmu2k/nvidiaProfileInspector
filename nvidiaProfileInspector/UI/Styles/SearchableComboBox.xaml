@@ -115,6 +115,8 @@
                             VerticalOffset="2">
                             <Grid
                                 x:Name="DropDown"
+                                TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                TextElement.FontSize="{TemplateBinding FontSize}"
                                 MaxWidth="800"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                 SnapsToDevicePixels="True">
@@ -293,6 +295,8 @@
                             VerticalOffset="4">
                             <Grid
                                 x:Name="DropDown"
+                                TextElement.FontFamily="{TemplateBinding FontFamily}"
+                                TextElement.FontSize="{TemplateBinding FontSize}"
                                 MaxWidth="500"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                 SnapsToDevicePixels="True">
