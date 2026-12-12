@@ -87,7 +87,7 @@
     <!--  Flyout category header  -->
     <Style x:Key="FilterFlyoutCategoryHeaderStyle" TargetType="TextBlock">
         <Setter Property="Margin" Value="6,4,6,4" />
-        <Setter Property="FontSize" Value="10" />
+        <Setter Property="FontSize" Value="{DynamicResource AppFontSize10}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
     </Style>

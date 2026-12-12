@@ -38,7 +38,7 @@
         <Style x:Key="BitEditorGridHeaderStyle" TargetType="GridViewColumnHeader">
             <Setter Property="Background" Value="{DynamicResource Layer2BackgroundBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-            <Setter Property="FontSize" Value="10" />
+            <Setter Property="FontSize" Value="{DynamicResource AppFontSize10}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Padding" Value="8,4" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -70,7 +70,7 @@
             Grid.Row="0"
             Padding="24,12,0,0"
             Background="Transparent">
-            <Grid Height="32">
+            <Grid MinHeight="32">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -78,7 +78,7 @@
 
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="18"
+                    FontSize="{DynamicResource AppFontSize18}"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource TextPrimaryBrush}"
                     Text="Bit Value Editor" />
@@ -117,7 +117,7 @@
             <TextBlock
                 Grid.Row="0"
                 Margin="0,0,0,16"
-                FontSize="13"
+                FontSize="{DynamicResource AppFontSize13}"
                 Foreground="{DynamicResource TextSecondaryBrush}"
                 Text="Inspect individual flag bits, compare them against scanned profiles, and quickly test the value in a game launch."
                 TextWrapping="Wrap" />
@@ -157,7 +157,7 @@
                             Stretch="Uniform" />
                         <TextBlock
                             VerticalAlignment="Center"
-                            FontSize="12"
+                            FontSize="{DynamicResource AppFontSize12}"
                             FontWeight="SemiBold"
                             Foreground="{DynamicResource TextOnAccentBrush}"
                             Text="{Binding MatchesAboveVisibleRange, StringFormat={}{0} matches above the visible area}" />
@@ -239,7 +239,7 @@
                             Stretch="Uniform" />
                         <TextBlock
                             VerticalAlignment="Center"
-                            FontSize="12"
+                            FontSize="{DynamicResource AppFontSize12}"
                             FontWeight="SemiBold"
                             Foreground="{DynamicResource TextOnAccentBrush}"
                             Text="{Binding MatchesBelowVisibleRange, StringFormat={}{0} matches below the visible area}" />
@@ -277,13 +277,13 @@
                             Grid.Column="0"
                             Grid.ColumnSpan="3">
                             <TextBlock
-                                FontSize="14"
+                                FontSize="{DynamicResource AppFontSize14}"
                                 FontWeight="SemiBold"
                                 Foreground="{DynamicResource TextPrimaryBrush}"
                                 Text="Test Area" />
                             <TextBlock
                                 Margin="0,4,0,0"
-                                FontSize="12"
+                                FontSize="{DynamicResource AppFontSize12}"
                                 Foreground="{DynamicResource TextSecondaryBrush}"
                                 Text="Apply the edited value to the current profile, then optionally launch a game executable to test it immediately."
                                 TextWrapping="Wrap" />
@@ -363,7 +363,7 @@
 
                         <TextBlock
                             Grid.ColumnSpan="2"
-                            FontSize="14"
+                            FontSize="{DynamicResource AppFontSize14}"
                             FontWeight="SemiBold"
                             Foreground="{DynamicResource TextPrimaryBrush}"
                             Text="Current Value" />
@@ -371,7 +371,7 @@
                             Grid.Row="1"
                             Grid.ColumnSpan="2"
                             Margin="0,4,0,0"
-                            FontSize="12"
+                            FontSize="{DynamicResource AppFontSize12}"
                             Foreground="{DynamicResource TextSecondaryBrush}"
                             Text="Review and apply the current bitmask value." />
                         <Grid
@@ -437,7 +437,7 @@
                 x:Name="StatusTextBlock"
                 Grid.Row="4"
                 Margin="0,8,0,0"
-                FontSize="12"
+                FontSize="{DynamicResource AppFontSize12}"
                 Foreground="{DynamicResource TextSecondaryBrush}"
                 Text="{Binding StatusMessage}" />
         </Grid>

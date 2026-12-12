@@ -44,7 +44,7 @@
 
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    FontSize="13"
+                                    FontSize="{DynamicResource AppFontSize13}"
                                     Foreground="{DynamicResource TextPrimaryBrush}"
                                     Text="{TemplateBinding Message}"
                                     TextWrapping="Wrap" />
