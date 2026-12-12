@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SearchValues" xml:space="preserve"><value>Pesquisar valores...</value></data>
+  <data name="NavigateGlobalProfile" xml:space="preserve"><value>Navegar para o perfil global</value></data>
+  <data name="SearchProfiles" xml:space="preserve"><value>Pesquisar perfis...</value></data>
+  <data name="SearchModifiedProfiles" xml:space="preserve"><value>Pesquisar perfis modificados...</value></data>
+  <data name="ViewModifiedProfiles" xml:space="preserve"><value>Ver perfis modificados</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Aparência</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="ThemeSection" xml:space="preserve"><value>TEMA</value></data>
+  <data name="DensitySection" xml:space="preserve"><value>DENSIDADE</value></data>
+  <data name="BackdropSection" xml:space="preserve"><value>PLANO DE FUNDO</value></data>
+  <data name="About" xml:space="preserve"><value>Sobre</value></data>
+  <data name="RestoreDefaultsProfile" xml:space="preserve"><value>Padrões</value></data>
+  <data name="RestoreDefaultsProfileTooltip" xml:space="preserve"><value>Restaurar o perfil para as configurações padrão da NVIDIA</value></data>
+  <data name="NewProfile" xml:space="preserve"><value>Novo</value></data>
+  <data name="NewProfileTooltip" xml:space="preserve"><value>Criar um novo perfil</value></data>
+  <data name="DeleteProfile" xml:space="preserve"><value>Excluir</value></data>
+  <data name="DeleteProfileTooltip" xml:space="preserve"><value>Excluir o perfil atual</value></data>
+  <data name="CopySettings" xml:space="preserve"><value>Copiar</value></data>
+  <data name="CopySettingsTooltip" xml:space="preserve"><value>Copiar configurações para a área de transferência</value></data>
+  <data name="BitEditor" xml:space="preserve"><value>Editor de bits</value></data>
+  <data name="BitEditorTooltip" xml:space="preserve"><value>Abrir o editor de valores de bits</value></data>
+  <data name="Export" xml:space="preserve"><value>Exportar</value></data>
+  <data name="ExportTooltip" xml:space="preserve"><value>Exportar perfis para um arquivo</value></data>
+  <data name="Import" xml:space="preserve"><value>Importar</value></data>
+  <data name="ImportTooltip" xml:space="preserve"><value>Importar perfis de um arquivo</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="RefreshTooltip" xml:space="preserve"><value>Atualizar todos os perfis</value></data>
+  <data name="Reset" xml:space="preserve"><value>Redefinir</value></data>
+  <data name="ResetTooltip" xml:space="preserve"><value>Descartar as alterações do perfil atual</value></data>
+  <data name="ApplyChanges" xml:space="preserve"><value>Aplicar alterações</value></data>
+  <data name="ApplyChangesTooltip" xml:space="preserve"><value>Aplicar e salvar todas as alterações</value></data>
+  <data name="AddApplication" xml:space="preserve"><value>Adicionar aplicativo</value></data>
+  <data name="SearchSettings" xml:space="preserve"><value>Pesquisar configurações...</value></data>
+  <data name="SearchSettingsTooltip" xml:space="preserve"><value>Pesquisar configurações por nome (Ctrl+F)</value></data>
+  <data name="FilterSources" xml:space="preserve"><value>Filtrar fontes de configurações e valores</value></data>
+  <data name="SettingSource" xml:space="preserve"><value>FONTE DAS CONFIGURAÇÕES</value></data>
+  <data name="ValueSource" xml:space="preserve"><value>FONTE DOS VALORES</value></data>
+  <data name="Description" xml:space="preserve"><value>DESCRIÇÃO</value></data>
+  <data name="ScanningProfiles" xml:space="preserve"><value>Verificando perfis</value></data>
+  <data name="CustomSettingsTooltip" xml:space="preserve"><value>As configurações personalizadas foram carregadas de um arquivo CustomSettingNames.xml externo</value></data>
+  <data name="ApplicationsExpandTooltip" xml:space="preserve"><value>Mostrar todos os aplicativos / recolher para uma única linha</value></data>
+  <data name="AddApplicationTooltip" xml:space="preserve"><value>Adicionar um aplicativo a este perfil</value></data>
+  <data name="CommonCSN" xml:space="preserve"><value>Comum (CSN)</value></data>
+  <data name="DriverAPI" xml:space="preserve"><value>API do driver</value></data>
+  <data name="DriverConstants" xml:space="preserve"><value>Constantes do driver</value></data>
+  <data name="ReferenceSource" xml:space="preserve"><value>Referência</value></data>
+  <data name="PredefinedScan" xml:space="preserve"><value>Verificação predefinida</value></data>
+  <data name="ShowActiveDisabledSources" xml:space="preserve"><value>Exibir configurações ativas de fontes desativadas</value></data>
+  <data name="ShowActiveDisabledSourcesTooltip" xml:space="preserve"><value>Mesmo com uma fonte desativada, exibir suas configurações quando estiverem ativas no perfil atual (valor predefinido, global ou do usuário).</value></data>
+  <data name="InactiveSourceMetadata" xml:space="preserve"><value>Nome e descrição de fontes inativas</value></data>
+  <data name="InactiveSourceMetadataTooltip" xml:space="preserve"><value>Permitir que o nome e a descrição de uma configuração venham de fontes atualmente desativadas.</value></data>
+  <data name="ShowSettingId" xml:space="preserve"><value>Adicionar o ID da configuração ao nome</value></data>
+  <data name="ShowSettingIdTooltip" xml:space="preserve"><value>Prefixar o ID da configuração ao nome na lista (clique duas vezes no nome para copiá-lo).</value></data>
+  <data name="MergeDistinctValues" xml:space="preserve"><value>Mesclar valores iguais</value></data>
+  <data name="MergeDistinctValuesTooltip" xml:space="preserve"><value>Mesclar entradas com o mesmo valor de fontes diferentes em uma só (o nome de maior prioridade prevalece).</value></data>
+  <data name="AddPredefinedValues" xml:space="preserve"><value>Adicionar lista de aplicativos aos valores comuns</value></data>
+  <data name="AddPredefinedValuesTooltip" xml:space="preserve"><value>Mesclar os valores da verificação predefinida (lista de aplicativos) aos valores comuns correspondentes, em vez de exibi-los em linhas separadas.</value></data>
+  <data name="AddRawValue" xml:space="preserve"><value>Adicionar valor bruto aos valores comuns</value></data>
+  <data name="AddRawValueTooltip" xml:space="preserve"><value>Prefixar o valor bruto aos nomes de valores comuns (CSN), como as outras fontes já fazem.</value></data>
+  <data name="ResetFilterDefaultsTooltip" xml:space="preserve"><value>Redefinir todas as opções de filtro e valores para os padrões</value></data>
+  <data name="RestoreDefaults" xml:space="preserve"><value>Restaurar padrões</value></data>
+  <data name="ModifiedOnlyTooltip" xml:space="preserve"><value>Exibir somente configurações ativas ou modificadas</value></data>
+  <data name="Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>Sobre o NVIDIA PROFILE INSPECTOR</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Versão </value></data>
+  <data name="OpenRepository" xml:space="preserve"><value>Abrir repositório no GitHub</value></data>
+  <data name="UpdatesSection" xml:space="preserve"><value>ATUALIZAÇÕES</value></data>
+  <data name="ChannelLabel" xml:space="preserve"><value>Canal</value></data>
+  <data name="LatestLabel" xml:space="preserve"><value>Mais recente</value></data>
+  <data name="CheckUpdatesStartup" xml:space="preserve"><value>Verificar atualizações ao iniciar</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Verificar agora</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Instalar atualização</value></data>
+  <data name="Releases" xml:space="preserve"><value>Versões</value></data>
+  <data name="OpenReleases" xml:space="preserve"><value>Abrir versões no GitHub</value></data>
+  <data name="ContributorsSection" xml:space="preserve"><value>COLABORADORES</value></data>
+  <data name="ViewProfile" xml:space="preserve"><value>Ver perfil</value></data>
+  <data name="StartupSection" xml:space="preserve"><value>INICIALIZAÇÃO</value></data>
+  <data name="DisableSplashStartup" xml:space="preserve"><value>Desativar tela inicial ao iniciar</value></data>
+  <data name="Actions" xml:space="preserve"><value>Ações</value></data>
+  <data name="GoBack" xml:space="preserve"><value>Voltar</value></data>
+  <data name="SelectProfiles" xml:space="preserve"><value>Selecionar perfis</value></data>
+  <data name="SelectProfilesPrompt" xml:space="preserve"><value>Escolha os perfis que deseja exportar:</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Todos</value></data>
+  <data name="SelectAllTooltip" xml:space="preserve"><value>Selecionar todos os perfis</value></data>
+  <data name="SelectNone" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="SelectNoneTooltip" xml:space="preserve"><value>Desmarcar todos os perfis</value></data>
+  <data name="Invert" xml:space="preserve"><value>Inverter</value></data>
+  <data name="InvertTooltip" xml:space="preserve"><value>Inverter seleção</value></data>
+  <data name="IncludePredefined" xml:space="preserve"><value>Incluir configurações predefinidas</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="CancelClose" xml:space="preserve"><value>Cancelar e fechar</value></data>
+  <data name="ExportSelected" xml:space="preserve"><value>Exportar selecionados</value></data>
+  <data name="ExportSelectedTooltip" xml:space="preserve"><value>Exportar perfis selecionados</value></data>
+  <data name="SelectAtLeastOneProfile" xml:space="preserve"><value>Selecione pelo menos um perfil para exportar.</value></data>
+  <data name="ExportSuccess" xml:space="preserve"><value>Todos os perfis selecionados foram exportados com sucesso!</value></data>
+  <data name="ImportProfiles" xml:space="preserve"><value>Importar perfis</value></data>
+  <data name="ExportProfiles" xml:space="preserve"><value>Exportar perfis</value></data>
+  <data name="ChooseExportProfiles" xml:space="preserve"><value>Escolha como deseja exportar seus perfis:</value></data>
+  <data name="ChooseImportProfiles" xml:space="preserve"><value>Escolha como deseja importar os perfis:</value></data>
+  <data name="ExportCurrentOnlyTitle" xml:space="preserve"><value>Exportar somente o perfil atual</value></data>
+  <data name="ExportCurrentOnlyDescription" xml:space="preserve"><value>Exportar somente as configurações alteradas no perfil selecionado.</value></data>
+  <data name="ExportCurrentAllTitle" xml:space="preserve"><value>Exportar perfil atual com predefinições</value></data>
+  <data name="ExportCurrentAllDescription" xml:space="preserve"><value>Exportar o perfil atual com todas as configurações, inclusive as que não foram alteradas.</value></data>
+  <data name="ExportSelectProfilesTitle" xml:space="preserve"><value>Selecionar perfis para exportar</value></data>
+  <data name="ExportSelectProfilesDescription" xml:space="preserve"><value>Selecionar vários perfis modificados para exportá-los em um único arquivo.</value></data>
+  <data name="ExportCustomizedTitle" xml:space="preserve"><value>Exportar todos os perfis personalizados</value></data>
+  <data name="ExportCustomizedDescription" xml:space="preserve"><value>Exportar todos os perfis com configurações personalizadas ou modificadas.</value></data>
+  <data name="ExportNvidiaTitle" xml:space="preserve"><value>Exportar todos os perfis (formato de texto NVIDIA)</value></data>
+  <data name="ExportNvidiaDescription" xml:space="preserve"><value>Exportar todo o banco de perfis no formato de texto oficial da NVIDIA.</value></data>
+  <data name="ReplaceImportedTitle" xml:space="preserve"><value>Substituir perfil(is) importado(s)</value></data>
+  <data name="ReplaceImportedDescription" xml:space="preserve"><value>Importar um ou mais arquivos .nip e substituir os aplicativos e configurações atuais de cada perfil pelo conteúdo do arquivo.</value></data>
+  <data name="MergeImportedTitle" xml:space="preserve"><value>Mesclar perfil(is) importado(s)</value></data>
+  <data name="MergeImportedDescription" xml:space="preserve"><value>Importar um ou mais arquivos .nip e mesclá-los aos perfis de destino indicados nos arquivos. Os valores existentes são mantidos, exceto quando a importação contém a mesma configuração.</value></data>
+  <data name="ImportNvidiaTitle" xml:space="preserve"><value>Importar (substituir) todos os perfis do driver</value></data>
+  <data name="ImportNvidiaDescription" xml:space="preserve"><value>Restaurar ou substituir todos os perfis a partir de um arquivo de texto NVIDIA.</value></data>
+  <data name="Replace" xml:space="preserve"><value>Substituir</value></data>
+  <data name="Merge" xml:space="preserve"><value>Mesclar</value></data>
+  <data name="ChooseImportSingle" xml:space="preserve"><value>Escolha como este arquivo .nip deve ser importado:</value></data>
+  <data name="ChooseImportMultipleFormat" xml:space="preserve"><value>Escolha como estes {0} arquivos .nip devem ser importados:</value></data>
+  <data name="ReplaceImportDescriptionFormat" xml:space="preserve"><value>Redefinir cada {0} de destino e gravar somente os aplicativos e configurações importados.</value></data>
+  <data name="MergeImportDescriptionFormat" xml:space="preserve"><value>Manter os valores existentes em cada {0} de destino e substituir somente as configurações incluídas na importação.</value></data>
+  <data name="ProfileSingular" xml:space="preserve"><value>perfil</value></data>
+  <data name="ProfilePlural" xml:space="preserve"><value>perfis</value></data>
+  <data name="Yes" xml:space="preserve"><value>Sim</value></data>
+  <data name="No" xml:space="preserve"><value>Não</value></data>
+  <data name="MessageConfirmAction" xml:space="preserve"><value>Confirmar ação</value></data>
+  <data name="MessageConfirmYes" xml:space="preserve"><value>Confirmar sim</value></data>
+  <data name="MessageConfirmNo" xml:space="preserve"><value>Confirmar não</value></data>
+  <data name="MessageCancelAction" xml:space="preserve"><value>Cancelar ação</value></data>
+  <data name="InputBrowseAppTooltip" xml:space="preserve"><value>Procurar caminho absoluto do aplicativo</value></data>
+  <data name="BrowseAbsolutePath" xml:space="preserve"><value>Procurar caminho absoluto...</value></data>
+  <data name="ConfirmSave" xml:space="preserve"><value>Confirmar e salvar</value></data>
+  <data name="SelectApplicationPath" xml:space="preserve"><value>Selecionar caminho absoluto do aplicativo</value></data>
+  <data name="ExecutablesFilter" xml:space="preserve"><value>Executáveis (*.exe)|*.exe|Todos os arquivos (*.*)|*.*</value></data>
+  <data name="BitEditorTitle" xml:space="preserve"><value>Editor de valores de bits</value></data>
+  <data name="BitEditorTitleFormat" xml:space="preserve"><value>Editor de valores de bits - {0}</value></data>
+  <data name="BitEditorIntro" xml:space="preserve"><value>Inspecione bits individuais, compare-os com perfis verificados e teste rapidamente o valor ao iniciar um jogo.</value></data>
+  <data name="FilterProfileNames" xml:space="preserve"><value>Filtrar nomes de perfis...</value></data>
+  <data name="FilterScannedProfiles" xml:space="preserve"><value>Filtrar nomes de perfis verificados</value></data>
+  <data name="MatchesAbove" xml:space="preserve"><value>correspondências acima da área visível</value></data>
+  <data name="MatchesBelow" xml:space="preserve"><value>correspondências abaixo da área visível</value></data>
+  <data name="Enabled" xml:space="preserve"><value>Ativado</value></data>
+  <data name="Count" xml:space="preserve"><value>Contagem</value></data>
+  <data name="Profiles" xml:space="preserve"><value>Perfis</value></data>
+  <data name="TestArea" xml:space="preserve"><value>Área de teste</value></data>
+  <data name="BitEditorTestDescription" xml:space="preserve"><value>Aplicar o valor editado ao perfil atual e, opcionalmente, iniciar um executável de jogo para testá-lo imediatamente.</value></data>
+  <data name="GameExecutablePath" xml:space="preserve"><value>Caminho do executável do jogo</value></data>
+  <data name="Browse" xml:space="preserve"><value>Procurar</value></data>
+  <data name="BrowseGameExecutable" xml:space="preserve"><value>Procurar executável do jogo</value></data>
+  <data name="ApplyLaunch" xml:space="preserve"><value>Aplicar e iniciar</value></data>
+  <data name="ApplyLaunchTooltip" xml:space="preserve"><value>Aplicar alterações e iniciar o jogo</value></data>
+  <data name="CurrentValue" xml:space="preserve"><value>Valor atual</value></data>
+  <data name="ReviewApplyBitmask" xml:space="preserve"><value>Revise e aplique o valor atual da máscara de bits.</value></data>
+  <data name="ValueLabel" xml:space="preserve"><value>Valor:</value></data>
+  <data name="CurrentDwordTooltip" xml:space="preserve"><value>Valor DWORD atual</value></data>
+  <data name="ApplyBitChanges" xml:space="preserve"><value>Aplicar alterações dos bits</value></data>
+  <data name="CloseWithoutSaving" xml:space="preserve"><value>Fechar sem salvar</value></data>
+  <data name="DesignerPreview" xml:space="preserve"><value>Pré-visualização do designer</value></data>
+  <data name="SelectGame" xml:space="preserve"><value>Selecionar jogo</value></data>
+  <data name="ApplicationsFilter" xml:space="preserve"><value>Aplicativos|*.exe</value></data>
+  <data name="BitValueApplied" xml:space="preserve"><value>Valor aplicado ao perfil.</value></data>
+  <data name="BitGameNotFound" xml:space="preserve"><value>Executável do jogo não encontrado.</value></data>
+  <data name="InputCreateProfileTitle" xml:space="preserve"><value>Criar perfil</value></data>
+  <data name="InputCreateProfilePrompt" xml:space="preserve"><value>Digite um nome exclusivo para o novo perfil personalizado do driver.</value></data>
+  <data name="InputExpectedUniqueProfile" xml:space="preserve"><value>Informe um nome de perfil exclusivo.</value></data>
+  <data name="InputProfileMustBeUnique" xml:space="preserve"><value>O nome do perfil deve ser exclusivo.</value></data>
+  <data name="InputAddApplicationTitle" xml:space="preserve"><value>Adicionar aplicativo</value></data>
+  <data name="InputAddApplicationPrompt" xml:space="preserve"><value>Para vincular um aplicativo, informe o nome do arquivo (por exemplo, jogo.exe), o caminho relativo ou o ID UWP. Para indicar um local específico, use o botão para procurar o caminho absoluto.</value></data>
+  <data name="InputExpectedAppPath" xml:space="preserve"><value>Informe um nome de arquivo, caminho relativo, ID UWP ou caminho absoluto.</value></data>
+  <data name="InputAppExists" xml:space="preserve"><value>O aplicativo já existe neste perfil.</value></data>
+  <data name="InputExpectedFindFile" xml:space="preserve"><value>Informe um nome de arquivo e uma string FindFile válidos.</value></data>
+  <data name="InvalidAppFindFile" xml:space="preserve"><value>Nome do aplicativo ou string FindFile inválidos.</value></data>
+  <data name="AboutNotChecked" xml:space="preserve"><value>Não verificado</value></data>
+  <data name="AboutChooseChannel" xml:space="preserve"><value>Escolha um canal e verifique se há atualizações.</value></data>
+  <data name="AboutChecking" xml:space="preserve"><value>Verificando...</value></data>
+  <data name="AboutCheckingGitHub" xml:space="preserve"><value>Verificando versões no GitHub...</value></data>
+  <data name="AboutPreparingUpdate" xml:space="preserve"><value>Preparando pacote de atualização...</value></data>
+  <data name="AboutDownloadedRestarting" xml:space="preserve"><value>Atualização baixada. Reiniciando o aplicativo...</value></data>
+  <data name="AboutUpdateFailed" xml:space="preserve"><value>Falha na atualização.</value></data>
+  <data name="AboutInstallFailedMessage" xml:space="preserve"><value>Não foi possível instalar a atualização.&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+  <data name="AboutUnavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="AboutReadReleaseFailed" xml:space="preserve"><value>Não foi possível ler as informações da versão.</value></data>
+  <data name="AboutNewerInstallable" xml:space="preserve"><value>Uma versão mais recente está pronta para instalação.</value></data>
+  <data name="AboutNewerNoPackage" xml:space="preserve"><value>Há uma versão mais recente, mas ela não contém um pacote de atualização compatível.</value></data>
+  <data name="AboutAlreadyLatest" xml:space="preserve"><value>Você já está usando a versão mais recente deste canal.</value></data>
+  <data name="AboutNoReleaseInfo" xml:space="preserve"><value>Não há informações de versões disponíveis.</value></data>
+  <data name="CommonFilterDescription" xml:space="preserve"><value>Comum (CSN)</value></data>
+  <data name="ShowActiveFromDisabledTooltip" xml:space="preserve"><value>Mesmo com uma fonte desativada, exibir suas configurações quando estiverem ativas no perfil atual (valor predefinido, global ou do usuário).</value></data>
+  <data name="SettingNameInactiveTooltip" xml:space="preserve"><value>Permitir que o nome e a descrição de uma configuração venham de fontes atualmente desativadas.</value></data>
+  <data name="AddSettingIdTooltip" xml:space="preserve"><value>Prefixar o ID da configuração ao nome na lista (clique duas vezes no nome para copiá-lo).</value></data>
+  <data name="AddPredefinedAppListTooltip" xml:space="preserve"><value>Mesclar os valores da verificação predefinida (lista de aplicativos) aos valores comuns correspondentes, em vez de exibi-los em linhas separadas.</value></data>
+  <data name="FilterRestoreDefaultsTooltip" xml:space="preserve"><value>Redefinir todas as opções de filtro e valores para os padrões</value></data>
+  <data name="NvidiaProfilesFilter" xml:space="preserve"><value>Perfis do NVIDIA PROFILE INSPECTOR</value></data>
+  <data name="Minimize" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="SplashPreparing" xml:space="preserve"><value>Preparando perfis e configurações do driver...</value></data>
+  <data name="SplashLoading" xml:space="preserve"><value>Carregando aplicativo</value></data>
+  <data name="Apply" xml:space="preserve"><value>Aplicar</value></data>
+  <data name="ErrorPrefix" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="RestoreProfilePrompt" xml:space="preserve"><value>Restaurar o perfil para os padrões do driver NVIDIA?</value></data>
+  <data name="RestoreProfileTitle" xml:space="preserve"><value>Restaurar perfil</value></data>
+  <data name="RestoreProfileSuccess" xml:space="preserve"><value>Perfil restaurado para os padrões do driver com sucesso!</value></data>
+  <data name="DeleteProfilePrompt" xml:space="preserve"><value>Deseja realmente excluir este perfil?&#xD;&#xA;&#xD;&#xA;Observação: perfis predefinidos da NVIDIA não poderão ser restaurados até a próxima instalação do driver!</value></data>
+  <data name="DeleteProfileTitle" xml:space="preserve"><value>Excluir perfil</value></data>
+  <data name="DeleteProfileSuccess" xml:space="preserve"><value>Perfil excluído com sucesso.</value></data>
+  <data name="RemoveApplicationPromptFormat" xml:space="preserve"><value>Remover o aplicativo '{0}' do perfil?</value></data>
+  <data name="RemoveApplicationTitle" xml:space="preserve"><value>Remover aplicativo</value></data>
+  <data name="CurrentProfileExported" xml:space="preserve"><value>Perfil atual exportado com sucesso!</value></data>
+  <data name="WaitModifiedProfilesScan" xml:space="preserve"><value>Aguardando a conclusão da verificação dos perfis modificados...</value></data>
+  <data name="CustomizedProfilesExported" xml:space="preserve"><value>Todos os perfis personalizados foram exportados com sucesso!</value></data>
+  <data name="NvidiaTextProfilesExported" xml:space="preserve"><value>Todos os perfis foram exportados no formato de texto NVIDIA!</value></data>
+  <data name="ProfilesImportSuccess" xml:space="preserve"><value>Perfil(is) importado(s) com sucesso!</value></data>
+  <data name="ImportWarningsFormat" xml:space="preserve"><value>Não foi possível importar alguns perfis!&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+  <data name="ProfilesMergedSuccess" xml:space="preserve"><value>Perfil(is) importado(s) mesclado(s) com sucesso.</value></data>
+  <data name="MergeWarningsFormat" xml:space="preserve"><value>Mesclagem concluída com avisos:&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+  <data name="ImportErrorFormat" xml:space="preserve"><value>Erro de importação: {0}</value></data>
+  <data name="AllProfilesImportedSuccess" xml:space="preserve"><value>Todos os perfis foram importados com sucesso!</value></data>
+  <data name="ApplicationInUseFormat" xml:space="preserve"><value>O aplicativo já está sendo usado pelo perfil '{0}'</value></data>
+  <data name="ApplicationInUseOtherProfile" xml:space="preserve"><value>O aplicativo já está sendo usado por outro perfil</value></data>
+  <data name="SettingsAppliedSuccess" xml:space="preserve"><value>Configurações aplicadas com sucesso.</value></data>
+  <data name="NvidiaTextFilesFilter" xml:space="preserve"><value>Arquivos de texto NVIDIA|*.txt</value></data>
+  <data name="ContributorChiefArchitect" xml:space="preserve"><value>Arquiteto-chefe (emérito)</value></data>
+  <data name="ContributorLeadDeveloper" xml:space="preserve"><value>Desenvolvedor líder</value></data>
+  <data name="ContributorDeveloperResearcher" xml:space="preserve"><value>Desenvolvedor e pesquisador de configurações do driver</value></data>
+  <data name="Contributor" xml:space="preserve"><value>Colaborador</value></data>
+  <data name="WarningTitle" xml:space="preserve"><value>Aviso</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>Erro</value></data>
+  <data name="ProfileSelectedForAppFormat" xml:space="preserve"><value>O perfil para '{0}' foi selecionado!</value></data>
+  <data name="CreateProfileForAppPrompt" xml:space="preserve"><value>Deseja criar um novo perfil para este aplicativo?</value></data>
+  <data name="ProfileNotFoundTitle" xml:space="preserve"><value>Perfil não encontrado!</value></data>
+  <data name="SettingRestoredFormat" xml:space="preserve"><value>"{0}" restaurada para o padrão NVIDIA.</value></data>
+  <data name="SettingsCopied" xml:space="preserve"><value>Configurações copiadas para a área de transferência!</value></data>
+  <data name="SettingIdCopiedFormat" xml:space="preserve"><value>ID da configuração {0} copiado para a área de transferência.</value></data>
+  <data name="CustomSettingsOverrideTitle" xml:space="preserve"><value>Substituição de configurações personalizadas</value></data>
+  <data name="CustomSettingsOverrideMessage" xml:space="preserve"><value>O arquivo CustomSettingNames.xml está sendo carregado da pasta do aplicativo em vez do recurso padrão incorporado.&#xD;&#xA;&#xD;&#xA;Isso significa que os metadados personalizados foram substituídos localmente. Isso pode ser intencional, mas nomes, grupos, descrições e valores podem não corresponder aos padrões incorporados nesta versão.&#xD;&#xA;&#xD;&#xA;Possíveis consequências:&#xD;&#xA;- nomes de configurações desatualizados ou incompatíveis&#xD;&#xA;- descrições ou rótulos de valores antigos&#xD;&#xA;- ausência de novas configurações incorporadas ou correções de metadados&#xD;&#xA;- diferenças de agrupamento em relação aos padrões incorporados&#xD;&#xA;&#xD;&#xA;Se isso não for intencional, remova ou renomeie o arquivo CustomSettingNames.xml externo na pasta do aplicativo para voltar a usar o recurso incorporado.</value></data>
+</root>

@@ -33,6 +33,7 @@ panel.
 - Use modern DLSS, DLSS Ray Reconstruction, and DLSS Frame Generation override entries
   where supported by the installed NVIDIA driver.
 - Choose from multiple UI themes, with optional Windows 11 backdrop effects.
+- Switch the interface between the languages registered in the language catalog.
 - Check GitHub releases from inside the app.
 
 ## Download
@@ -52,6 +53,21 @@ the archive to a writable folder and start `nvidiaProfileInspector.exe`.
 - .NET Framework 4.8.
 - Administrator privileges. NVIDIA Profile Inspector must be started elevated to write
   changes to the NVIDIA driver profile database.
+
+## Languages
+
+Choose a language from the selector in the appearance menu. On first launch, the app
+selects the available language that best matches the Windows display culture; if no exact
+or parent-culture match is registered, it uses the catalog's default language. The selection
+is saved in the user settings and takes effect immediately.
+
+The default English strings are in `nvidiaProfileInspector/Languages/Resources.resx`, and
+Brazilian Portuguese translations are in `Resources.pt-BR.resx`. To add a language, create a
+culture-specific resource file (for example, `Resources.fr-FR.resx`) with the same keys and
+register its culture and display name in the `SupportedLanguages` catalog in
+`Languages/LocalizationManager.cs`. Localized XAML text uses the
+`{loc:Translate ResourceKey}` markup extension; missing culture-specific strings fall back
+to the default English resource file.
 
 ## Quick Start
 

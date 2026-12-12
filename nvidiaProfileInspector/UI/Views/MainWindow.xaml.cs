@@ -203,13 +203,15 @@ namespace nvidiaProfileInspector.UI.Views
             {
                 var profile = profiles.Split(';')[0];
                 _viewModel.SelectProfile(profile);
-                _viewModel.ShowSnackbar($"Profile for '{applicationName}' has been selected!", "Success");
+                _viewModel.ShowSnackbar(
+                    string.Format(Languages.LocalizationManager.GetString("ProfileSelectedForAppFormat"), applicationName),
+                    "Success");
                 return;
             }
 
             var result = MessageBoxViewModel.Show(
-                "Would you like to create a new profile for this application?",
-                "Profile not found!",
+                Languages.LocalizationManager.GetString("CreateProfileForAppPrompt"),
+                Languages.LocalizationManager.GetString("ProfileNotFoundTitle"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
@@ -378,15 +380,8 @@ namespace nvidiaProfileInspector.UI.Views
         private void CustomSettingsOverrideChip_Click(object sender, RoutedEventArgs e)
         {
             MessageBoxEx.Show(
-                "CustomSettingNames.xml is being loaded from the application directory instead of the embedded default resource.\r\n\r\n" +
-                "This means the custom setting metadata has been overridden locally. That can be intentional, but names, groups, descriptions, and values may no longer match the embedded defaults shipped with this build.\r\n\r\n" +
-                "Possible consequences:\r\n" +
-                "- outdated or mismatched setting names\r\n" +
-                "- stale descriptions or value labels\r\n" +
-                "- missing newer embedded settings or metadata fixes\r\n" +
-                "- grouping differences compared to the embedded defaults\r\n\r\n" +
-                "If that is not intended, remove or rename the external CustomSettingNames.xml in the application folder so the embedded resource is used again.",
-                "Custom Settings Override",
+                Languages.LocalizationManager.GetString("CustomSettingsOverrideMessage"),
+                Languages.LocalizationManager.GetString("CustomSettingsOverrideTitle"),
                 MessageBoxButton.OK,
                 MessageBoxImage.Warning);
         }
@@ -413,7 +408,7 @@ namespace nvidiaProfileInspector.UI.Views
             if (string.Equals(message, App.LegacyProfilesImportedMessage, StringComparison.InvariantCulture))
             {
                 _viewModel.RefreshCommand.Execute(null);
-                _viewModel.ShowSnackbar("Profile(s) imported successfully!", "Success");
+                _viewModel.ShowSnackbar(Languages.LocalizationManager.GetString("ProfilesImportSuccess"), "Success");
                 return true;
             }
 
@@ -457,16 +452,24 @@ namespace nvidiaProfileInspector.UI.Views
                 if (string.IsNullOrWhiteSpace(report))
                 {
                     if (showSuccessNotification)
-                        _viewModel.ShowSnackbar("Profile(s) imported successfully!", "Success");
+                        _viewModel.ShowSnackbar(Languages.LocalizationManager.GetString("ProfilesImportSuccess"), "Success");
                 }
                 else
                 {
-                    MessageBoxViewModel.Show($"Some profile(s) could not be imported!\r\n\r\n{report}", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBoxViewModel.Show(
+                        string.Format(Languages.LocalizationManager.GetString("ImportWarningsFormat"), report),
+                        Languages.LocalizationManager.GetString("WarningTitle"),
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBoxViewModel.Show($"Import Error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBoxViewModel.Show(
+                    string.Format(Languages.LocalizationManager.GetString("ImportErrorFormat"), ex.Message),
+                    Languages.LocalizationManager.GetString("ErrorTitle"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
 
@@ -544,47 +547,50 @@ namespace nvidiaProfileInspector.UI.Views
             {
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Export current profile only",
-                    Description = "Export only the settings you have changed for the currently selected profile.",
+                    Title = Languages.LocalizationManager.GetString("ExportCurrentOnlyTitle"),
+                    Description = Languages.LocalizationManager.GetString("ExportCurrentOnlyDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconExport"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ExportCurrentOnly_Click(null, null)
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Export current profile including predefined",
-                    Description = "Export the current profile with all its settings, including those not modified by you.",
+                    Title = Languages.LocalizationManager.GetString("ExportCurrentAllTitle"),
+                    Description = Languages.LocalizationManager.GetString("ExportCurrentAllDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconExport"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ExportCurrentWithPredefined_Click(null, null)
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Select profiles to export",
-                    Description = "Select multiple modified profiles from a list to export them into a single file.",
+                    Title = Languages.LocalizationManager.GetString("ExportSelectProfilesTitle"),
+                    Description = Languages.LocalizationManager.GetString("ExportSelectProfilesDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconUser"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     ShowProfileSelection = true
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Export all customized profiles",
-                    Description = "Export all profiles that contain user-defined or modified settings.",
+                    Title = Languages.LocalizationManager.GetString("ExportCustomizedTitle"),
+                    Description = Languages.LocalizationManager.GetString("ExportCustomizedDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconUser"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ExportAllCustomized_Click(null, null)
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Export all profiles (NVIDIA Text Format)",
-                    Description = "Export the entire profile database in the official NVIDIA text format.",
+                    Title = Languages.LocalizationManager.GetString("ExportNvidiaTitle"),
+                    Description = Languages.LocalizationManager.GetString("ExportNvidiaDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconNvidia"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ExportAllNVIDIA_Click(null, null)
                 }
             };
 
-            var dialog = new ActionCardsDialog("Export Profiles", items, "Choose how you want to export your profiles:");
+            var dialog = new ActionCardsDialog(
+                Languages.LocalizationManager.GetString("ExportProfiles"),
+                items,
+                Languages.LocalizationManager.GetString("ChooseExportProfiles"));
             dialog.Owner = this;
             if (dialog.ShowDialog() == true && dialog.SelectedItem != null)
             {
@@ -598,31 +604,34 @@ namespace nvidiaProfileInspector.UI.Views
             {
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Replace imported profile(s)",
-                    Description = "Import one or more .nip files and replace each imported profile's current apps and settings with the file contents.",
+                    Title = Languages.LocalizationManager.GetString("ReplaceImportedTitle"),
+                    Description = Languages.LocalizationManager.GetString("ReplaceImportedDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconImport"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ImportProfiles_Click(null, null)
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Merge imported profile(s)",
-                    Description = "Import one or more .nip files and merge them into the profile targets named inside the files. Existing target values stay unless the import contains the same setting, in which case the imported value wins.",
+                    Title = Languages.LocalizationManager.GetString("MergeImportedTitle"),
+                    Description = Languages.LocalizationManager.GetString("MergeImportedDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconUser"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => MergeImportedProfiles_Click(null, null)
                 },
                 new ActionCardsDialog.ActionCardItem
                 {
-                    Title = "Import (replace) all driver profiles",
-                    Description = "Restore or replace all profiles from an NVIDIA Text Format file.",
+                    Title = Languages.LocalizationManager.GetString("ImportNvidiaTitle"),
+                    Description = Languages.LocalizationManager.GetString("ImportNvidiaDescription"),
                     IconPath = (Geometry)Application.Current.Resources["IconNvidia"],
                     IconFill = (Brush)Application.Current.Resources["TextSecondaryBrush"],
                     Command = () => ImportAllNVIDIA_Click(null, null)
                 }
             };
 
-            var dialog = new ActionCardsDialog("Import Profiles", items, "Choose how you want to import profiles:");
+            var dialog = new ActionCardsDialog(
+                Languages.LocalizationManager.GetString("ImportProfiles"),
+                items,
+                Languages.LocalizationManager.GetString("ChooseImportProfiles"));
             dialog.Owner = this;
             if (dialog.ShowDialog() == true && dialog.SelectedItem != null)
             {
