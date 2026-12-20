@@ -1855,6 +1855,22 @@ When any driver flags are set HDR will be applied via driver instead of through 
 					<HexValue>0x00004000</HexValue>
 				</CustomSettingValue>
 				<CustomSettingValue>
+					<UserfriendlyName>24GB</UserfriendlyName>
+					<HexValue>0x00006000</HexValue>
+				</CustomSettingValue>
+				<CustomSettingValue>
+					<UserfriendlyName>32GB</UserfriendlyName>
+					<HexValue>0x00008000</HexValue>
+				</CustomSettingValue>
+				<CustomSettingValue>
+					<UserfriendlyName>48GB</UserfriendlyName>
+					<HexValue>0x0000C000</HexValue>
+				</CustomSettingValue>
+				<CustomSettingValue>
+					<UserfriendlyName>64GB</UserfriendlyName>
+					<HexValue>0x00010000</HexValue>
+				</CustomSettingValue>
+				<CustomSettingValue>
 					<UserfriendlyName>100GB</UserfriendlyName>
 					<HexValue>0x00019000</HexValue>
 				</CustomSettingValue>
