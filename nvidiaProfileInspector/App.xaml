@@ -10,6 +10,16 @@
         <ResourceDictionary>
             <sys:Boolean x:Key="SearchableComboBoxPopupAllowsTransparency">True</sys:Boolean>
             <primitives:PopupAnimation x:Key="SearchableComboBoxPopupAnimation">Slide</primitives:PopupAnimation>
+            <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+            <sys:Double x:Key="AppFontSize10">10</sys:Double>
+            <sys:Double x:Key="AppFontSize11">11</sys:Double>
+            <sys:Double x:Key="AppFontSize12">12</sys:Double>
+            <sys:Double x:Key="AppFontSize13">13</sys:Double>
+            <sys:Double x:Key="AppFontSize14">14</sys:Double>
+            <sys:Double x:Key="AppFontSize15">15</sys:Double>
+            <sys:Double x:Key="AppFontSize16">16</sys:Double>
+            <sys:Double x:Key="AppFontSize18">18</sys:Double>
+            <sys:Double x:Key="AppFontSize20">20</sys:Double>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/UI/Styles/Icons.xaml" />
                 <ResourceDictionary Source="/UI/Themes/DarkTheme.xaml" />

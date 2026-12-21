@@ -42,10 +42,10 @@
 
                             <!--  Center Section: Profile Selector and Actions  -->
                             <ContentControl
-                                Grid.Column="0"
-                                Grid.ColumnSpan="3"
-                                HorizontalAlignment="Center"
+                                Grid.Column="1"
+                                HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
+                                HorizontalContentAlignment="Stretch"
                                 Content="{TemplateBinding CenterContent}"
                                 WindowChrome.IsHitTestVisibleInChrome="True" />
 
@@ -115,12 +115,13 @@
     </Style>
 
     <Style TargetType="controls:ActionBarButton">
+        <Setter Property="TextFontSize" Value="{DynamicResource AppFontSize11}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="TextForeground" Value="{Binding RelativeSource={RelativeSource Self}, Path=Foreground}" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="Margin" Value="0,0,4,0" />
-        <Setter Property="Height" Value="36" />
+        <Setter Property="MinHeight" Value="36" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -174,13 +175,14 @@
         </Setter>
     </Style>
     <Style TargetType="controls:ActionBarToggleButton">
+        <Setter Property="TextFontSize" Value="{DynamicResource AppFontSize11}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="ToggledColor" Value="{Binding RelativeSource={RelativeSource Self}, Path=Foreground}" />
         <Setter Property="TextForeground" Value="{Binding RelativeSource={RelativeSource Self}, Path=Foreground}" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="Margin" Value="0,0,4,0" />
-        <Setter Property="Height" Value="36" />
+        <Setter Property="MinHeight" Value="36" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -295,12 +297,12 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock
                                     Margin="0,0,0,2"
-                                    FontSize="15"
+                                    FontSize="{DynamicResource AppFontSize15}"
                                     FontWeight="SemiBold"
                                     Foreground="{TemplateBinding Foreground}"
                                     Text="{TemplateBinding Title}" />
                                 <TextBlock
-                                    FontSize="12"
+                                    FontSize="{DynamicResource AppFontSize12}"
                                     Foreground="{DynamicResource TextSecondaryBrush}"
                                     Text="{TemplateBinding Description}"
                                     TextWrapping="Wrap" />

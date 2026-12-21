@@ -30,7 +30,7 @@
             Grid.Row="0"
             Padding="24,12,0,0"
             Background="Transparent">
-            <Grid Height="32">
+            <Grid MinHeight="32">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
@@ -38,7 +38,7 @@
 
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="18"
+                    FontSize="{DynamicResource AppFontSize18}"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource TextPrimaryBrush}"
                     Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
@@ -90,9 +90,9 @@
                 VerticalScrollBarVisibility="Auto">
                 <TextBlock
                     VerticalAlignment="Top"
-                    FontSize="14"
+                    FontSize="{DynamicResource AppFontSize14}"
                     Foreground="{DynamicResource TextSecondaryBrush}"
-                    LineHeight="20"
+                    LineHeight="{DynamicResource AppFontSize20}"
                     Text="{Binding Message}"
                     TextWrapping="Wrap" />
             </ScrollViewer>

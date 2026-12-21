@@ -4,11 +4,17 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows;
+using System.Windows.Media;
 
 namespace nvidiaProfileInspector.Services
 {
     public class ThemeManager
     {
+        public const string DefaultFontFamily = "Segoe UI Variable Text, Segoe UI";
+        public const int DefaultFontSize = 14;
+        public const int MinFontSize = 10;
+        public const int MaxFontSize = 24;
+
         private const string DarkTheme = "DarkTheme.xaml";
         private const string SlateLightTheme = "SlateLightTheme.xaml";
         private const string MidnightTheme = "MidnightTheme.xaml";
@@ -25,6 +31,9 @@ namespace nvidiaProfileInspector.Services
 
         public string CurrentTheme { get; private set; }
         public string CurrentDensity { get; private set; } = "Modern";
+
+        public string CurrentFontFamily { get; private set; } = string.Empty;
+        public int CurrentFontSize { get; private set; } = DefaultFontSize;
 
         public bool IsDarkTheme => string.Equals(CurrentTheme, DarkTheme, StringComparison.OrdinalIgnoreCase);
         public bool IsCompactDensity => string.Equals(CurrentDensity, "Compact", StringComparison.OrdinalIgnoreCase);
@@ -43,11 +52,13 @@ namespace nvidiaProfileInspector.Services
                 var settings = UserSettings.LoadSettings();
                 ApplyAndPersistTheme(NormalizeThemeName(settings.Theme), savePreference: false);
                 ApplyDensity(NormalizeDensity(settings.DisplayDensity), savePreference: false);
+                ApplyFont(settings.FontFamily, settings.FontSize, settings.ShowSettingIdInName);
             }
             catch
             {
                 ApplyAndPersistTheme(DarkTheme, savePreference: false);
                 ApplyDensity("Modern", savePreference: false);
+                ApplyFont(string.Empty, DefaultFontSize, false);
             }
         }
 
@@ -80,6 +91,58 @@ namespace nvidiaProfileInspector.Services
         public void SetDensity(string density)
         {
             ApplyDensity(NormalizeDensity(density), savePreference: true);
+        }
+
+        public void SetFont(string fontFamily, int fontSize)
+        {
+            var settings = UserSettings.LoadSettings();
+            settings.FontFamily = NormalizeFontFamily(fontFamily);
+            settings.FontSize = NormalizeFontSize(fontSize);
+            settings.SaveSettings();
+            ApplyFont(settings.FontFamily, settings.FontSize, settings.ShowSettingIdInName);
+        }
+
+        private void ApplyFont(string fontFamily, int fontSize, bool showSettingIdInName)
+        {
+            CurrentFontFamily = NormalizeFontFamily(fontFamily);
+            CurrentFontSize = NormalizeFontSize(fontSize);
+
+            var app = Application.Current;
+            if (app == null)
+                return;
+
+            app.Resources["AppFontFamily"] = new FontFamily(string.IsNullOrEmpty(CurrentFontFamily) ? DefaultFontFamily : CurrentFontFamily);
+            var scale = (double)CurrentFontSize / DefaultFontSize;
+            foreach (var size in new[] { 10, 11, 12, 13, 14, 15, 16, 18, 20 })
+                app.Resources[$"AppFontSize{size}"] = size * scale;
+
+            ApplySettingsFontFamily(showSettingIdInName);
+        }
+
+        public void ApplySettingsFontFamily(bool showSettingIdInName)
+        {
+            var app = Application.Current;
+            if (app == null)
+                return;
+
+            var fontFamily = string.IsNullOrEmpty(CurrentFontFamily)
+                ? (showSettingIdInName ? "Consolas" : DefaultFontFamily)
+                : CurrentFontFamily;
+            app.Resources["SettingsFontFamily"] = new FontFamily(fontFamily);
+        }
+
+        private static string NormalizeFontFamily(string fontFamily)
+        {
+            if (string.IsNullOrWhiteSpace(fontFamily))
+                return string.Empty;
+
+            return Fonts.SystemFontFamilies.FirstOrDefault(font =>
+                string.Equals(font.Source, fontFamily, StringComparison.OrdinalIgnoreCase))?.Source ?? string.Empty;
+        }
+
+        private static int NormalizeFontSize(int fontSize)
+        {
+            return fontSize >= MinFontSize && fontSize <= MaxFontSize ? fontSize : DefaultFontSize;
         }
 
         private void ApplyDensity(string density, bool savePreference)
