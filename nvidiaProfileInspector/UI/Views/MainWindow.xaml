@@ -7,6 +7,7 @@
     xmlns:converters="clr-namespace:nvidiaProfileInspector.UI.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:helper="clr-namespace:nvidiaProfileInspector.Common.Helper"
+    xmlns:loc="clr-namespace:nvidiaProfileInspector.Languages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:nvidiaProfileInspector.UI.ViewModels"
     Title="NVIDIA PROFILE INSPECTOR"
@@ -52,7 +53,7 @@
                                      IsEditable="True"
                                      ItemsSource="{Binding ValueNameItems, Mode=OneWay}"
                                      MaxDropDownHeight="400"
-                                     Placeholder="Search values..."
+                                     Placeholder="{loc:Translate SearchValues}"
                                      PreserveSelectionOnKeyboardFocus="True"
                                      SyncSelectedItemToText="False"
                                      Text="{Binding SelectedValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -153,7 +154,7 @@
                         Margin="0,0,8,0"
                         Command="{Binding NavigateToGlobalCommand}"
                         Style="{StaticResource HeaderIconButtonStyle}"
-                        ToolTip="Navigate to Global Profile">
+                        ToolTip="{loc:Translate NavigateGlobalProfile}">
                         <Path
                             Width="18"
                             Height="18"
@@ -172,7 +173,7 @@
                         IsSynchronizedWithCurrentItem="False"
                         ItemsSource="{Binding ProfileNames}"
                         MaxDropDownHeight="500"
-                        Placeholder="Search profiles..."
+                        Placeholder="{loc:Translate SearchProfiles}"
                         SelectedValue="{Binding CurrentProfile}"
                         SelectedValuePath="ProfileName"
                         SyncSelectedItemToText="True">
@@ -221,12 +222,12 @@
                         Margin="8,0,0,0"
                         ItemsSource="{Binding ModifiedProfiles}"
                         MaxDropDownHeight="500"
-                        Placeholder="Search modified profiles..."
+                        Placeholder="{loc:Translate SearchModifiedProfiles}"
                         PreviewKeyDown="ModifiedProfilesCombo_PreviewKeyDown"
                         SelectionChanged="ModifiedProfilesCombo_SelectionChanged"
                         Style="{DynamicResource IconSearchableComboBoxStyle}"
                         SyncSelectedItemToText="True"
-                        ToolTip="View Modified Profiles">
+                        ToolTip="{loc:Translate ViewModifiedProfiles}">
                         <controls:SearchableComboBox.ItemTemplate>
                             <DataTemplate DataType="{x:Type vm:ModifiedProfileItem}">
                                 <Grid ToolTip="{Binding ProfileTypeLabel}">
@@ -277,7 +278,7 @@
                             BorderThickness="1"
                             Command="{Binding ToggleAppearanceMenuCommand}"
                             Cursor="Hand"
-                            ToolTip="Appearance">
+                            ToolTip="{loc:Translate Appearance}">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border
@@ -335,13 +336,26 @@
                                         ShadowDepth="4" />
                                 </Border.Effect>
                                 <StackPanel Width="168">
+                                    <TextBlock
+                                        Margin="6,4,6,4"
+                                        FontSize="10"
+                                        FontWeight="Bold"
+                                        Foreground="{DynamicResource TextSecondaryBrush}"
+                                        Text="{loc:Translate Language}" />
+                                    <ComboBox
+                                        Margin="0,1,0,6"
+                                        MinWidth="150"
+                                        DisplayMemberPath="DisplayName"
+                                        ItemsSource="{Binding AvailableLanguages, Source={x:Static loc:LocalizationManager.Instance}}"
+                                        SelectedValue="{Binding Language, Source={x:Static loc:LocalizationManager.Instance}, Mode=TwoWay}"
+                                        SelectedValuePath="CultureName" />
                                     <!--  Theme Section  -->
                                     <TextBlock
                                         Margin="6,4,6,4"
                                         FontSize="10"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
-                                        Text="THEME" />
+                                        Text="{loc:Translate ThemeSection}" />
                                     <Button
                                         Margin="0,1"
                                         Padding="6,5"
@@ -545,7 +559,7 @@
                                         FontSize="10"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
-                                        Text="DENSITY" />
+                                        Text="{loc:Translate DensitySection}" />
                                     <Button
                                         Margin="0,1"
                                         Padding="6,5"
@@ -651,7 +665,7 @@
                                         FontSize="10"
                                         FontWeight="Bold"
                                         Foreground="{DynamicResource TextSecondaryBrush}"
-                                        Text="BACKDROP" />
+                                        Text="{loc:Translate BackdropSection}" />
                                     <Button
                                         Margin="0,1"
                                         Padding="6,5"
@@ -904,7 +918,7 @@
                         Margin="4,0"
                         Command="{Binding ShowAboutCommand}"
                         Style="{StaticResource HeaderIconButtonStyle}"
-                        ToolTip="About">
+                        ToolTip="{loc:Translate About}">
                         <Grid>
                             <Path
                                 Width="18"
@@ -1014,37 +1028,37 @@
                                 Command="{Binding RestoreProfileCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconNvidia}"
-                                Text="Defaults"
-                                ToolTip="Restore profile to NVIDIA default settings" />
+                                Text="{loc:Translate RestoreDefaultsProfile}"
+                                ToolTip="{loc:Translate RestoreDefaultsProfileTooltip}" />
 
                             <controls:ActionBarButton
                                 Command="{Binding CreateProfileCommand}"
                                 Cursor="Hand"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconAdd}"
-                                Text="New"
-                                ToolTip="Create a new profile" />
+                                Text="{loc:Translate NewProfile}"
+                                ToolTip="{loc:Translate NewProfileTooltip}" />
 
                             <controls:ActionBarButton
                                 Command="{Binding DeleteProfileCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconDelete}"
-                                Text="Delete"
-                                ToolTip="Delete the current profile" />
+                                Text="{loc:Translate DeleteProfile}"
+                                ToolTip="{loc:Translate DeleteProfileTooltip}" />
 
                             <controls:ActionBarButton
                                 Command="{Binding CopySettingsCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconCopy}"
-                                Text="Copy"
-                                ToolTip="Copy settings to clipboard" />
+                                Text="{loc:Translate CopySettings}"
+                                ToolTip="{loc:Translate CopySettingsTooltip}" />
 
                             <controls:ActionBarButton
                                 Command="{Binding OpenBitEditorCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconBitEditor}"
-                                Text="Bit Editor"
-                                ToolTip="Open the Bit Value Editor" />
+                                Text="{loc:Translate BitEditor}"
+                                ToolTip="{loc:Translate BitEditorTooltip}" />
 
                             <Separator Style="{StaticResource ToolBarSeparatorStyle}" />
 
@@ -1053,16 +1067,16 @@
                                 Click="ExportButton_Click"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconExport}"
-                                Text="Export"
-                                ToolTip="Export profiles to file" />
+                                Text="{loc:Translate Export}"
+                                ToolTip="{loc:Translate ExportTooltip}" />
 
                             <controls:ActionBarButton
                                 x:Name="ImportButton"
                                 Click="ImportButton_Click"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconImport}"
-                                Text="Import"
-                                ToolTip="Import profiles from file" />
+                                Text="{loc:Translate Import}"
+                                ToolTip="{loc:Translate ImportTooltip}" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="2" Orientation="Horizontal">
@@ -1070,14 +1084,14 @@
                                 Command="{Binding RefreshCommand}"
                                 IconFill="{DynamicResource TextSecondaryBrush}"
                                 IconPath="{DynamicResource IconRefresh}"
-                                Text="Refresh"
-                                ToolTip="Refresh all profiles" />
+                                Text="{loc:Translate Refresh}"
+                                ToolTip="{loc:Translate RefreshTooltip}" />
 
                             <controls:ActionBarButton
                                 Command="{Binding RefreshCurrentProfileCommand}"
                                 IconPath="{DynamicResource IconRestore}"
-                                Text="Reset"
-                                ToolTip="Reset current profile changes">
+                                Text="{loc:Translate Reset}"
+                                ToolTip="{loc:Translate ResetTooltip}">
                                 <controls:ActionBarButton.Style>
                                     <Style BasedOn="{StaticResource {x:Type controls:ActionBarButton}}" TargetType="controls:ActionBarButton">
                                         <Setter Property="IconFill" Value="{DynamicResource TextSecondaryBrush}" />
@@ -1097,9 +1111,9 @@
                                 Cursor="Hand"
                                 FontWeight="Bold"
                                 IconPath="{DynamicResource IconApply}"
-                                Text="Apply Changes"
+                                Text="{loc:Translate ApplyChanges}"
                                 TextFontSize="11"
-                                ToolTip="Apply all changes and save">
+                                ToolTip="{loc:Translate ApplyChangesTooltip}">
                                 <controls:ActionBarButton.Style>
                                     <Style BasedOn="{StaticResource {x:Type controls:ActionBarButton}}" TargetType="controls:ActionBarButton">
                                         <Setter Property="IconFill" Value="{DynamicResource TextSecondaryBrush}" />
@@ -1142,9 +1156,9 @@
                             Orientation="Horizontal">
                             <Button
                                 Click="AddApplication_Click"
-                                Content="Add Application"
+                                Content="{loc:Translate AddApplication}"
                                 Style="{StaticResource AddApplicationButtonStyle}"
-                                ToolTip="Add a new application to this profile" />
+                                ToolTip="{loc:Translate AddApplicationTooltip}" />
                             <Separator Margin="0,4,0,4" Style="{StaticResource ToolBarSeparatorStyle}" />
                         </StackPanel>
 
@@ -1177,7 +1191,7 @@
                             Grid.Column="2"
                             IsChecked="{Binding ApplicationsExpanded}"
                             Style="{StaticResource ApplicationsExpandToggleStyle}"
-                            ToolTip="Show all applications / collapse to a single row"
+                            ToolTip="{loc:Translate ApplicationsExpandTooltip}"
                             Visibility="{Binding ApplicationsHasOverflow, Converter={StaticResource BoolToVisibilityConverter}}" />
                     </Grid>
                 </Border>
@@ -1201,9 +1215,9 @@
                         <controls:SearchableTextBox
                             x:Name="FilterTextBox"
                             Grid.Column="0"
-                            Placeholder="Search settings..."
+                            Placeholder="{loc:Translate SearchSettings}"
                             Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
-                            ToolTip="Search settings by name (Ctrl+F)" />
+                            ToolTip="{loc:Translate SearchSettingsTooltip}" />
 
                         <!--  Source Filter Flyout  -->
                         <Grid Grid.Column="1" Margin="12,0,0,0">
@@ -1211,7 +1225,7 @@
                                 x:Name="FilterSourceButton"
                                 Command="{Binding ToggleFilterMenuCommand}"
                                 Style="{StaticResource FilterSourceButtonStyle}"
-                                ToolTip="Filter setting and value sources">
+                                ToolTip="{loc:Translate FilterSources}">
                                 <Path
                                     Width="16"
                                     Height="16"
@@ -1243,7 +1257,7 @@
                                             ShadowDepth="4" />
                                     </Border.Effect>
                                     <StackPanel Width="252">
-                                        <TextBlock Style="{StaticResource FilterFlyoutCategoryHeaderStyle}" Text="SETTING SOURCE" />
+                                        <TextBlock Style="{StaticResource FilterFlyoutCategoryHeaderStyle}" Text="{loc:Translate SettingSource}" />
                                         <CheckBox IsChecked="{Binding SettingSourceCommon}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
                                             <StackPanel Orientation="Horizontal">
                                                 <Path
@@ -1257,7 +1271,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Common (CSN)" />
+                                                    Text="{loc:Translate CommonCSN}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding SettingSourceDriver}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1273,7 +1287,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Driver API" />
+                                                    Text="{loc:Translate DriverAPI}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding SettingSourceConstants}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1289,7 +1303,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Driver Constants" />
+                                                    Text="{loc:Translate DriverConstants}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding SettingSourceReference}" IsEnabled="{Binding IsReferenceAvailable}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1305,7 +1319,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Reference" />
+                                                    Text="{loc:Translate ReferenceSource}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding SettingSourceScan}" IsEnabled="{Binding IsScanAvailable}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1321,7 +1335,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Predefined Scan" />
+                                                    Text="{loc:Translate PredefinedScan}" />
                                             </StackPanel>
                                         </CheckBox>
 
@@ -1333,34 +1347,34 @@
                                         <CheckBox
                                             IsChecked="{Binding ShowActiveFromDisabledSources}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Even if a setting source is off, show its settings when they are active in the current profile (predefined, global, or user value).">
+                                            ToolTip="{loc:Translate ShowActiveDisabledSourcesTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Show active settings from disabled sources"
+                                                Text="{loc:Translate ShowActiveDisabledSources}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
                                         <CheckBox
                                             IsChecked="{Binding AllowMetaFromInactiveSources}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Allow a setting's name and description to come from sources that are currently disabled.">
+                                            ToolTip="{loc:Translate InactiveSourceMetadataTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Name &amp; description from inactive sources"
+                                                Text="{loc:Translate InactiveSourceMetadata}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
                                         <CheckBox
                                             IsChecked="{Binding ShowSettingIdInName}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Prefix the setting id to the setting name in the list (double-click a name to copy its id).">
+                                            ToolTip="{loc:Translate ShowSettingIdTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Add setting ID to name"
+                                                Text="{loc:Translate ShowSettingId}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
 
@@ -1369,7 +1383,7 @@
                                             Margin="6,8"
                                             Background="{DynamicResource ControlBorderBrush}" />
 
-                                        <TextBlock Style="{StaticResource FilterFlyoutCategoryHeaderStyle}" Text="VALUE SOURCE" />
+                                        <TextBlock Style="{StaticResource FilterFlyoutCategoryHeaderStyle}" Text="{loc:Translate ValueSource}" />
                                         <CheckBox IsChecked="{Binding ValueSourceCommon}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
                                             <StackPanel Orientation="Horizontal">
                                                 <Path
@@ -1383,7 +1397,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Common (CSN)" />
+                                                    Text="{loc:Translate CommonCSN}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding ValueSourceDriver}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1399,7 +1413,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Driver API" />
+                                                    Text="{loc:Translate DriverAPI}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding ValueSourceConstants}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1415,7 +1429,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Driver Constants" />
+                                                    Text="{loc:Translate DriverConstants}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding ValueSourceReference}" IsEnabled="{Binding IsReferenceAvailable}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1431,7 +1445,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Reference" />
+                                                    Text="{loc:Translate ReferenceSource}" />
                                             </StackPanel>
                                         </CheckBox>
                                         <CheckBox IsChecked="{Binding ValueSourceScan}" IsEnabled="{Binding IsScanAvailable}" Style="{StaticResource FilterFlyoutCheckBoxStyle}">
@@ -1447,7 +1461,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Predefined Scan" />
+                                                    Text="{loc:Translate PredefinedScan}" />
                                             </StackPanel>
                                         </CheckBox>
 
@@ -1459,35 +1473,35 @@
                                         <CheckBox
                                             IsChecked="{Binding MergeDistinctValues}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Merge entries with the same value from different sources into one (highest-priority name wins).">
+                                            ToolTip="{loc:Translate MergeDistinctValuesTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Merge distinct values"
+                                                Text="{loc:Translate MergeDistinctValues}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
                                         <CheckBox
                                             IsChecked="{Binding AddPredefinedAppListToCommon}"
                                             IsEnabled="{Binding IsScanAvailable}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Let the predefined scan (app list) values merge into the matching common values instead of showing as separate rows.">
+                                            ToolTip="{loc:Translate AddPredefinedValuesTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Add predefined app list to common values"
+                                                Text="{loc:Translate AddPredefinedValues}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
                                         <CheckBox
                                             IsChecked="{Binding AddRawValueToCommon}"
                                             Style="{StaticResource FilterFlyoutCheckBoxStyle}"
-                                            ToolTip="Prefix the raw value to common (CSN) value names, the way the other sources already show it.">
+                                            ToolTip="{loc:Translate AddRawValueTooltip}">
                                             <TextBlock
                                                 VerticalAlignment="Center"
                                                 FontSize="11"
                                                 Foreground="{DynamicResource TextSecondaryBrush}"
-                                                Text="Add raw value to common values"
+                                                Text="{loc:Translate AddRawValue}"
                                                 TextWrapping="Wrap" />
                                         </CheckBox>
 
@@ -1498,7 +1512,7 @@
                                         <Button
                                             Command="{Binding ResetFilterDefaultsCommand}"
                                             Style="{StaticResource FilterFlyoutResetButtonStyle}"
-                                            ToolTip="Reset all filter and value options to their defaults">
+                                            ToolTip="{loc:Translate ResetFilterDefaultsTooltip}">
                                             <StackPanel Orientation="Horizontal">
                                                 <Path
                                                     Width="13"
@@ -1511,7 +1525,7 @@
                                                 <TextBlock
                                                     VerticalAlignment="Center"
                                                     FontSize="12"
-                                                    Text="Restore defaults" />
+                                                    Text="{loc:Translate RestoreDefaults}" />
                                             </StackPanel>
                                         </Button>
                                     </StackPanel>
@@ -1525,7 +1539,7 @@
                             Margin="8,0,0,0"
                             IsChecked="{Binding ModifiedOnly}"
                             Style="{StaticResource ModifiedOnlyToggleStyle}"
-                            ToolTip="Show active or modified settings only" />
+                            ToolTip="{loc:Translate ModifiedOnlyTooltip}" />
                     </Grid>
 
                     <!--  Settings ListView  -->
@@ -1789,7 +1803,7 @@
                             FontSize="10"
                             FontWeight="Bold"
                             Foreground="{DynamicResource NvidiaGreenBrush}"
-                            Text="DESCRIPTION" />
+                            Text="{loc:Translate Description}" />
                         <TextBox
                             MaxHeight="80"
                             Padding="0"
@@ -1822,7 +1836,7 @@
                                 FontSize="11"
                                 FontWeight="SemiBold"
                                 Foreground="{DynamicResource NvidiaGreenBrush}"
-                                Text="Scanning profiles" />
+                                Text="{loc:Translate ScanningProfiles}" />
                             <ProgressBar
                                 Grid.Column="1"
                                 Height="12"
@@ -1857,7 +1871,7 @@
                                     Visibility="{Binding StatusModeText, Converter={StaticResource StringNotEmptyToVisibilityConverter}}"
                                     WindowChrome.IsHitTestVisibleInChrome="True">
                                     <Button.ToolTip>
-                                        <ToolTip Content="Custom settings are loaded from an external CustomSettingNames.xml file" />
+                                        <ToolTip Content="{loc:Translate CustomSettingsTooltip}" />
                                     </Button.ToolTip>
                                 </Button>
                                 <Button

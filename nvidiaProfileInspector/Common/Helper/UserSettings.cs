@@ -38,6 +38,8 @@ namespace nvidiaProfileInspector.Common.Helper
 
         public string Win11BackdropMode { get; set; } = "Default";
 
+        public string Language { get; set; } = string.Empty;
+
         // Source filter selection (replaces the legacy SettingsFilterMode combo).
         // Setting sources decide which sources contribute setting rows.
         public bool SettingSourceCommon { get; set; } = true;

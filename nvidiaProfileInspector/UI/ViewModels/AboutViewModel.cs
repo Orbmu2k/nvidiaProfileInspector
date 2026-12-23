@@ -2,6 +2,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
 {
     using nvidiaProfileInspector.Common.Helper;
     using nvidiaProfileInspector.Common.Updates;
+    using nvidiaProfileInspector.Languages;
     using System;
     using System.Collections.ObjectModel;
     using System.Diagnostics;
@@ -24,9 +25,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
         private bool _isSplashScreenDisabled;
         private bool _isUpdateAvailable;
         private bool _isUpdating;
-        private string _latestVersionText = "Not checked";
+        private string _latestVersionText = LocalizationManager.GetString("AboutNotChecked");
         private string _selectedUpdateChannel;
-        private string _updateStatusText = "Choose a channel and check for updates.";
+        private string _updateStatusText = LocalizationManager.GetString("AboutChooseChannel");
         private UpdateCheckResult _lastUpdateCheckResult;
         private readonly AppUpdateService _updateService = new AppUpdateService();
         private int _updateCheckGeneration;
@@ -77,8 +78,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
                     settings.SaveSettings();
                     _lastUpdateCheckResult = null;
                     IsUpdateAvailable = false;
-                    LatestVersionText = "Checking...";
-                    UpdateStatusText = "Checking GitHub releases...";
+                    LatestVersionText = LocalizationManager.GetString("AboutChecking");
+                    UpdateStatusText = LocalizationManager.GetString("AboutCheckingGitHub");
                     OnPropertyChanged(nameof(CanInstallUpdate));
                     _ = RefreshUpdateStatusAsync();
                 }
@@ -143,8 +144,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
             }
             else
             {
-                LatestVersionText = "Checking...";
-                UpdateStatusText = "Checking GitHub releases...";
+                LatestVersionText = LocalizationManager.GetString("AboutChecking");
+                UpdateStatusText = LocalizationManager.GetString("AboutCheckingGitHub");
                 _ = RefreshUpdateStatusAsync();
             }
 
@@ -169,7 +170,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var channel = GetSelectedUpdateChannel();
             try
             {
-                UpdateStatusText = "Checking GitHub releases...";
+                UpdateStatusText = LocalizationManager.GetString("AboutCheckingGitHub");
                 var result = await _updateService.CheckAsync(channel);
                 if (generation != _updateCheckGeneration)
                     return;
@@ -189,7 +190,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             IsUpdating = true;
             try
             {
-                UpdateStatusText = "Preparing update package...";
+                UpdateStatusText = LocalizationManager.GetString("AboutPreparingUpdate");
                 if (_lastUpdateCheckResult == null || !_lastUpdateCheckResult.CanInstall)
                 {
                     _lastUpdateCheckResult = await _updateService.CheckAsync(GetSelectedUpdateChannel());
@@ -200,15 +201,15 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 }
 
                 await _updateService.PrepareInstallAsync(_lastUpdateCheckResult.LatestRelease);
-                UpdateStatusText = "Update downloaded. Restarting application...";
+                UpdateStatusText = LocalizationManager.GetString("AboutDownloadedRestarting");
                 Application.Current.Shutdown();
             }
             catch (Exception ex)
             {
-                UpdateStatusText = "Update failed.";
+                UpdateStatusText = LocalizationManager.GetString("AboutUpdateFailed");
                 MessageBoxViewModel.Show(
-                    $"The update could not be installed.\r\n\r\n{ex.Message}",
-                    "Update failed",
+                    string.Format(LocalizationManager.GetString("AboutInstallFailedMessage"), ex.Message),
+                    LocalizationManager.GetString("AboutUpdateFailed"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Error);
             }
@@ -226,9 +227,28 @@ namespace nvidiaProfileInspector.UI.ViewModels
         private void ApplyUpdateCheckResult(UpdateCheckResult result)
         {
             IsUpdateAvailable = result?.IsUpdateAvailable == true;
-            LatestVersionText = result?.LatestRelease?.DisplayText ?? "Unavailable";
-            UpdateStatusText = result?.StatusMessage ?? "Could not read release information.";
+            LatestVersionText = result?.LatestRelease?.DisplayText ?? LocalizationManager.GetString("AboutUnavailable");
+            UpdateStatusText = LocalizeUpdateStatus(result?.StatusMessage);
             OnPropertyChanged(nameof(CanInstallUpdate));
+        }
+
+        private static string LocalizeUpdateStatus(string status)
+        {
+            switch (status)
+            {
+                case "A newer version is ready to install.":
+                    return LocalizationManager.GetString("AboutNewerInstallable");
+                case "A newer version is available, but it does not contain a supported update package.":
+                    return LocalizationManager.GetString("AboutNewerNoPackage");
+                case "You are already on the latest version for this channel.":
+                    return LocalizationManager.GetString("AboutAlreadyLatest");
+                case "No release information is available.":
+                    return LocalizationManager.GetString("AboutNoReleaseInfo");
+                case "Could not read release information.":
+                    return LocalizationManager.GetString("AboutReadReleaseFailed");
+                default:
+                    return status ?? LocalizationManager.GetString("AboutReadReleaseFailed");
+            }
         }
 
         private void LoadContributors()
@@ -236,28 +256,28 @@ namespace nvidiaProfileInspector.UI.ViewModels
             Contributors.Add(new Contributor
             {
                 Name = "Orbmu2k",
-                Role = "Chief Architect (Emeritus)",
+                Role = LocalizationManager.GetString("ContributorChiefArchitect"),
                 AvatarUrl = "https://github.com/Orbmu2k.png",
                 ProfileUrl = "https://github.com/Orbmu2k"
             });
             Contributors.Add(new Contributor
             {
                 Name = "emoose",
-                Role = "Lead Developer",
+                Role = LocalizationManager.GetString("ContributorLeadDeveloper"),
                 AvatarUrl = "https://github.com/emoose.png",
                 ProfileUrl = "https://github.com/emoose"
             });
             Contributors.Add(new Contributor
             {
                 Name = "Warkratos",
-                Role = "Developer & Driver Settings Researcher",
+                Role = LocalizationManager.GetString("ContributorDeveloperResearcher"),
                 AvatarUrl = "https://github.com/warkratos.png",
                 ProfileUrl = "https://github.com/warkratos"
             });
             Contributors.Add(new Contributor
             {
                 Name = "DarkStarSword",
-                Role = "Contributor",
+                Role = LocalizationManager.GetString("Contributor"),
                 AvatarUrl = "https://github.com/DarkStarSword.png",
                 ProfileUrl = "https://github.com/DarkStarSword"
             });

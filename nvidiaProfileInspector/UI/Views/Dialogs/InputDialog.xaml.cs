@@ -1,5 +1,6 @@
 namespace nvidiaProfileInspector.UI.Views.Dialogs
 {
+    using nvidiaProfileInspector.Languages;
     using nvidiaProfileInspector.UI.ViewModels;
     using System;
     using System.Windows;
@@ -25,8 +26,8 @@ namespace nvidiaProfileInspector.UI.Views.Dialogs
         {
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
-                Filter = "Executables (*.exe)|*.exe|All files (*.*)|*.*",
-                Title = "Select Application Absolute Path"
+                Filter = LocalizationManager.GetString("ExecutablesFilter"),
+                Title = LocalizationManager.GetString("SelectApplicationPath")
             };
 
             if (dialog.ShowDialog() == true)

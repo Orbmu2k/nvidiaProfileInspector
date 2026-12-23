@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+		<data name="Name1">this is my long string</data>
+		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+			[base64 mime encoded serialized .NET Framework object]
+		</data>
+		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+			[base64 mime encoded string representing a byte array form of the .NET Framework object]
+		</data>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="SearchValues" xml:space="preserve"><value>Search values...</value></data>
+	<data name="NavigateGlobalProfile" xml:space="preserve"><value>Navigate to Global Profile</value></data>
+	<data name="SearchProfiles" xml:space="preserve"><value>Search profiles...</value></data>
+	<data name="SearchModifiedProfiles" xml:space="preserve"><value>Search modified profiles...</value></data>
+	<data name="ViewModifiedProfiles" xml:space="preserve"><value>View Modified Profiles</value></data>
+	<data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+	<data name="Language" xml:space="preserve"><value>Language</value></data>
+	<data name="ThemeSection" xml:space="preserve"><value>THEME</value></data>
+	<data name="DensitySection" xml:space="preserve"><value>DENSITY</value></data>
+	<data name="BackdropSection" xml:space="preserve"><value>BACKDROP</value></data>
+	<data name="About" xml:space="preserve"><value>About</value></data>
+	<data name="RestoreDefaultsProfile" xml:space="preserve"><value>Defaults</value></data>
+	<data name="RestoreDefaultsProfileTooltip" xml:space="preserve"><value>Restore profile to NVIDIA default settings</value></data>
+	<data name="NewProfile" xml:space="preserve"><value>New</value></data>
+	<data name="NewProfileTooltip" xml:space="preserve"><value>Create a new profile</value></data>
+	<data name="DeleteProfile" xml:space="preserve"><value>Delete</value></data>
+	<data name="DeleteProfileTooltip" xml:space="preserve"><value>Delete the current profile</value></data>
+	<data name="CopySettings" xml:space="preserve"><value>Copy</value></data>
+	<data name="CopySettingsTooltip" xml:space="preserve"><value>Copy settings to clipboard</value></data>
+	<data name="BitEditor" xml:space="preserve"><value>Bit Editor</value></data>
+	<data name="BitEditorTooltip" xml:space="preserve"><value>Open the Bit Value Editor</value></data>
+	<data name="Export" xml:space="preserve"><value>Export</value></data>
+	<data name="ExportTooltip" xml:space="preserve"><value>Export profiles to file</value></data>
+	<data name="Import" xml:space="preserve"><value>Import</value></data>
+	<data name="ImportTooltip" xml:space="preserve"><value>Import profiles from file</value></data>
+	<data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+	<data name="RefreshTooltip" xml:space="preserve"><value>Refresh all profiles</value></data>
+	<data name="Reset" xml:space="preserve"><value>Reset</value></data>
+	<data name="ResetTooltip" xml:space="preserve"><value>Reset current profile changes</value></data>
+	<data name="ApplyChanges" xml:space="preserve"><value>Apply Changes</value></data>
+	<data name="ApplyChangesTooltip" xml:space="preserve"><value>Apply all changes and save</value></data>
+	<data name="AddApplication" xml:space="preserve"><value>Add Application</value></data>
+	<data name="SearchSettings" xml:space="preserve"><value>Search settings...</value></data>
+	<data name="SearchSettingsTooltip" xml:space="preserve"><value>Search settings by name (Ctrl+F)</value></data>
+	<data name="FilterSources" xml:space="preserve"><value>Filter setting and value sources</value></data>
+	<data name="SettingSource" xml:space="preserve"><value>SETTING SOURCE</value></data>
+	<data name="ValueSource" xml:space="preserve"><value>VALUE SOURCE</value></data>
+	<data name="Description" xml:space="preserve"><value>DESCRIPTION</value></data>
+	<data name="ScanningProfiles" xml:space="preserve"><value>Scanning profiles</value></data>
+	<data name="CustomSettingsTooltip" xml:space="preserve"><value>Custom settings are loaded from an external CustomSettingNames.xml file</value></data>
+	<data name="ApplicationsExpandTooltip" xml:space="preserve"><value>Show all applications / collapse to a single row</value></data>
+	<data name="AddApplicationTooltip" xml:space="preserve"><value>Add a new application to this profile</value></data>
+	<data name="CommonCSN" xml:space="preserve"><value>Common (CSN)</value></data>
+	<data name="DriverAPI" xml:space="preserve"><value>Driver API</value></data>
+	<data name="DriverConstants" xml:space="preserve"><value>Driver Constants</value></data>
+	<data name="ReferenceSource" xml:space="preserve"><value>Reference</value></data>
+	<data name="PredefinedScan" xml:space="preserve"><value>Predefined Scan</value></data>
+	<data name="ShowActiveDisabledSources" xml:space="preserve"><value>Show active settings from disabled sources</value></data>
+	<data name="ShowActiveDisabledSourcesTooltip" xml:space="preserve"><value>Even if a setting source is off, show its settings when they are active in the current profile (predefined, global, or user value).</value></data>
+	<data name="InactiveSourceMetadata" xml:space="preserve"><value>Name &amp; description from inactive sources</value></data>
+	<data name="InactiveSourceMetadataTooltip" xml:space="preserve"><value>Allow a setting's name and description to come from sources that are currently disabled.</value></data>
+	<data name="ShowSettingId" xml:space="preserve"><value>Add setting ID to name</value></data>
+	<data name="ShowSettingIdTooltip" xml:space="preserve"><value>Prefix the setting id to the setting name in the list (double-click a name to copy its id).</value></data>
+	<data name="MergeDistinctValues" xml:space="preserve"><value>Merge distinct values</value></data>
+	<data name="MergeDistinctValuesTooltip" xml:space="preserve"><value>Merge entries with the same value from different sources into one (highest-priority name wins).</value></data>
+	<data name="AddPredefinedValues" xml:space="preserve"><value>Add predefined app list to common values</value></data>
+	<data name="AddPredefinedValuesTooltip" xml:space="preserve"><value>Let the predefined scan (app list) values merge into the matching common values instead of showing as separate rows.</value></data>
+	<data name="AddRawValue" xml:space="preserve"><value>Add raw value to common values</value></data>
+	<data name="AddRawValueTooltip" xml:space="preserve"><value>Prefix the raw value to common (CSN) value names, the way the other sources already show it.</value></data>
+	<data name="ResetFilterDefaultsTooltip" xml:space="preserve"><value>Reset all filter and value options to their defaults</value></data>
+	<data name="RestoreDefaults" xml:space="preserve"><value>Restore defaults</value></data>
+	<data name="ModifiedOnlyTooltip" xml:space="preserve"><value>Show active or modified settings only</value></data>
+	<data name="Close" xml:space="preserve"><value>Close</value></data>
+	<data name="AboutTitle" xml:space="preserve"><value>About NVIDIA PROFILE INSPECTOR</value></data>
+	<data name="VersionLabel" xml:space="preserve"><value>Version </value></data>
+	<data name="OpenRepository" xml:space="preserve"><value>Open GitHub repository</value></data>
+	<data name="UpdatesSection" xml:space="preserve"><value>UPDATES</value></data>
+	<data name="ChannelLabel" xml:space="preserve"><value>Channel</value></data>
+	<data name="LatestLabel" xml:space="preserve"><value>Latest</value></data>
+	<data name="CheckUpdatesStartup" xml:space="preserve"><value>Check for available updates on startup</value></data>
+	<data name="CheckNow" xml:space="preserve"><value>Check Now</value></data>
+	<data name="InstallUpdate" xml:space="preserve"><value>Install Update</value></data>
+	<data name="Releases" xml:space="preserve"><value>Releases</value></data>
+	<data name="OpenReleases" xml:space="preserve"><value>Open GitHub releases</value></data>
+	<data name="ContributorsSection" xml:space="preserve"><value>CONTRIBUTORS</value></data>
+	<data name="ViewProfile" xml:space="preserve"><value>View Profile</value></data>
+	<data name="StartupSection" xml:space="preserve"><value>STARTUP</value></data>
+	<data name="DisableSplashStartup" xml:space="preserve"><value>Disable splash screen on startup</value></data>
+	<data name="Actions" xml:space="preserve"><value>Actions</value></data>
+	<data name="GoBack" xml:space="preserve"><value>Go back</value></data>
+	<data name="SelectProfiles" xml:space="preserve"><value>Select Profiles</value></data>
+	<data name="SelectProfilesPrompt" xml:space="preserve"><value>Please choose the profiles you want to export:</value></data>
+	<data name="SelectAll" xml:space="preserve"><value>All</value></data>
+	<data name="SelectAllTooltip" xml:space="preserve"><value>Select all profiles</value></data>
+	<data name="SelectNone" xml:space="preserve"><value>None</value></data>
+	<data name="SelectNoneTooltip" xml:space="preserve"><value>Deselect all profiles</value></data>
+	<data name="Invert" xml:space="preserve"><value>Invert</value></data>
+	<data name="InvertTooltip" xml:space="preserve"><value>Invert selection</value></data>
+	<data name="IncludePredefined" xml:space="preserve"><value>Include predefined settings</value></data>
+	<data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+	<data name="CancelClose" xml:space="preserve"><value>Cancel and close</value></data>
+	<data name="ExportSelected" xml:space="preserve"><value>Export Selected</value></data>
+	<data name="ExportSelectedTooltip" xml:space="preserve"><value>Export selected profiles</value></data>
+	<data name="SelectAtLeastOneProfile" xml:space="preserve"><value>Please select at least one profile to export.</value></data>
+	<data name="ExportSuccess" xml:space="preserve"><value>All selected profiles exported successfully!</value></data>
+	<data name="ImportProfiles" xml:space="preserve"><value>Import Profiles</value></data>
+	<data name="ExportProfiles" xml:space="preserve"><value>Export Profiles</value></data>
+	<data name="ChooseExportProfiles" xml:space="preserve"><value>Choose how you want to export your profiles:</value></data>
+	<data name="ChooseImportProfiles" xml:space="preserve"><value>Choose how you want to import profiles:</value></data>
+	<data name="ExportCurrentOnlyTitle" xml:space="preserve"><value>Export current profile only</value></data>
+	<data name="ExportCurrentOnlyDescription" xml:space="preserve"><value>Export only the settings you have changed for the currently selected profile.</value></data>
+	<data name="ExportCurrentAllTitle" xml:space="preserve"><value>Export current profile including predefined</value></data>
+	<data name="ExportCurrentAllDescription" xml:space="preserve"><value>Export the current profile with all its settings, including those not modified by you.</value></data>
+	<data name="ExportSelectProfilesTitle" xml:space="preserve"><value>Select profiles to export</value></data>
+	<data name="ExportSelectProfilesDescription" xml:space="preserve"><value>Select multiple modified profiles from a list to export them into a single file.</value></data>
+	<data name="ExportCustomizedTitle" xml:space="preserve"><value>Export all customized profiles</value></data>
+	<data name="ExportCustomizedDescription" xml:space="preserve"><value>Export all profiles that contain user-defined or modified settings.</value></data>
+	<data name="ExportNvidiaTitle" xml:space="preserve"><value>Export all profiles (NVIDIA Text Format)</value></data>
+	<data name="ExportNvidiaDescription" xml:space="preserve"><value>Export the entire profile database in the official NVIDIA text format.</value></data>
+	<data name="ReplaceImportedTitle" xml:space="preserve"><value>Replace imported profile(s)</value></data>
+	<data name="ReplaceImportedDescription" xml:space="preserve"><value>Import one or more .nip files and replace each imported profile's current apps and settings with the file contents.</value></data>
+	<data name="MergeImportedTitle" xml:space="preserve"><value>Merge imported profile(s)</value></data>
+	<data name="MergeImportedDescription" xml:space="preserve"><value>Import one or more .nip files and merge them into the profile targets named inside the files. Existing target values stay unless the import contains the same setting, in which case the imported value wins.</value></data>
+	<data name="ImportNvidiaTitle" xml:space="preserve"><value>Import (replace) all driver profiles</value></data>
+	<data name="ImportNvidiaDescription" xml:space="preserve"><value>Restore or replace all profiles from an NVIDIA Text Format file.</value></data>
+	<data name="Replace" xml:space="preserve"><value>Replace</value></data>
+	<data name="Merge" xml:space="preserve"><value>Merge</value></data>
+	<data name="ChooseImportSingle" xml:space="preserve"><value>Choose how this .nip file should be imported:</value></data>
+	<data name="ChooseImportMultipleFormat" xml:space="preserve"><value>Choose how these {0} .nip files should be imported:</value></data>
+	<data name="ReplaceImportDescriptionFormat" xml:space="preserve"><value>Reset each target {0} and write only the imported apps and settings.</value></data>
+	<data name="MergeImportDescriptionFormat" xml:space="preserve"><value>Keep the existing values in each target {0} and overwrite only the settings contained in the import.</value></data>
+	<data name="ProfileSingular" xml:space="preserve"><value>profile</value></data>
+	<data name="ProfilePlural" xml:space="preserve"><value>profiles</value></data>
+	<data name="Yes" xml:space="preserve"><value>Yes</value></data>
+	<data name="No" xml:space="preserve"><value>No</value></data>
+	<data name="MessageConfirmAction" xml:space="preserve"><value>Confirm action</value></data>
+	<data name="MessageConfirmYes" xml:space="preserve"><value>Confirm yes</value></data>
+	<data name="MessageConfirmNo" xml:space="preserve"><value>Confirm no</value></data>
+	<data name="MessageCancelAction" xml:space="preserve"><value>Cancel action</value></data>
+	<data name="InputBrowseAppTooltip" xml:space="preserve"><value>Browse for application absolute path</value></data>
+	<data name="BrowseAbsolutePath" xml:space="preserve"><value>Browse absolute path...</value></data>
+	<data name="ConfirmSave" xml:space="preserve"><value>Confirm and save</value></data>
+	<data name="SelectApplicationPath" xml:space="preserve"><value>Select Application Absolute Path</value></data>
+	<data name="ExecutablesFilter" xml:space="preserve"><value>Executables (*.exe)|*.exe|All files (*.*)|*.*</value></data>
+	<data name="BitEditorTitle" xml:space="preserve"><value>Bit Value Editor</value></data>
+	<data name="BitEditorTitleFormat" xml:space="preserve"><value>Bit Value Editor - {0}</value></data>
+	<data name="BitEditorIntro" xml:space="preserve"><value>Inspect individual flag bits, compare them against scanned profiles, and quickly test the value in a game launch.</value></data>
+	<data name="FilterProfileNames" xml:space="preserve"><value>Filter profile names...</value></data>
+	<data name="FilterScannedProfiles" xml:space="preserve"><value>Filter scanned profile names</value></data>
+	<data name="MatchesAbove" xml:space="preserve"><value>matches above the visible area</value></data>
+	<data name="MatchesBelow" xml:space="preserve"><value>matches below the visible area</value></data>
+	<data name="Enabled" xml:space="preserve"><value>Enabled</value></data>
+	<data name="Count" xml:space="preserve"><value>Count</value></data>
+	<data name="Profiles" xml:space="preserve"><value>Profiles</value></data>
+	<data name="TestArea" xml:space="preserve"><value>Test Area</value></data>
+	<data name="BitEditorTestDescription" xml:space="preserve"><value>Apply the edited value to the current profile, then optionally launch a game executable to test it immediately.</value></data>
+	<data name="GameExecutablePath" xml:space="preserve"><value>Game executable path</value></data>
+	<data name="Browse" xml:space="preserve"><value>Browse</value></data>
+	<data name="BrowseGameExecutable" xml:space="preserve"><value>Browse for game executable</value></data>
+	<data name="ApplyLaunch" xml:space="preserve"><value>Apply &amp; Launch</value></data>
+	<data name="ApplyLaunchTooltip" xml:space="preserve"><value>Apply changes and launch game</value></data>
+	<data name="CurrentValue" xml:space="preserve"><value>Current Value</value></data>
+	<data name="ReviewApplyBitmask" xml:space="preserve"><value>Review and apply the current bitmask value.</value></data>
+	<data name="ValueLabel" xml:space="preserve"><value>Value:</value></data>
+	<data name="CurrentDwordTooltip" xml:space="preserve"><value>Current DWORD value</value></data>
+	<data name="ApplyBitChanges" xml:space="preserve"><value>Apply bit changes</value></data>
+	<data name="CloseWithoutSaving" xml:space="preserve"><value>Close without saving</value></data>
+	<data name="DesignerPreview" xml:space="preserve"><value>Designer preview</value></data>
+	<data name="SelectGame" xml:space="preserve"><value>Select Game</value></data>
+	<data name="ApplicationsFilter" xml:space="preserve"><value>Applications|*.exe</value></data>
+	<data name="BitValueApplied" xml:space="preserve"><value>Value applied to profile.</value></data>
+	<data name="BitGameNotFound" xml:space="preserve"><value>Game executable not found.</value></data>
+	<data name="InputCreateProfileTitle" xml:space="preserve"><value>Create Profile</value></data>
+	<data name="InputCreateProfilePrompt" xml:space="preserve"><value>Enter a unique name for your new custom driver profile.</value></data>
+	<data name="InputExpectedUniqueProfile" xml:space="preserve"><value>Expected is a unique profile name.</value></data>
+	<data name="InputProfileMustBeUnique" xml:space="preserve"><value>Profile name must be unique.</value></data>
+	<data name="InputAddApplicationTitle" xml:space="preserve"><value>Add Application</value></data>
+	<data name="InputAddApplicationPrompt" xml:space="preserve"><value>To link a new application, enter its filename (e.g. game.exe), relative path, or UWP ID. If you need to link a specific file location, use the browse button for an absolute path.</value></data>
+	<data name="InputExpectedAppPath" xml:space="preserve"><value>Expected a filename, relative path, UWP ID, or absolute path.</value></data>
+	<data name="InputAppExists" xml:space="preserve"><value>Application already exists in this profile.</value></data>
+	<data name="InputExpectedFindFile" xml:space="preserve"><value>Expected a valid filename and FindFile string.</value></data>
+	<data name="InvalidAppFindFile" xml:space="preserve"><value>Invalid application name or FindFile string.</value></data>
+	<data name="AboutNotChecked" xml:space="preserve"><value>Not checked</value></data>
+	<data name="AboutChooseChannel" xml:space="preserve"><value>Choose a channel and check for updates.</value></data>
+	<data name="AboutChecking" xml:space="preserve"><value>Checking...</value></data>
+	<data name="AboutCheckingGitHub" xml:space="preserve"><value>Checking GitHub releases...</value></data>
+	<data name="AboutPreparingUpdate" xml:space="preserve"><value>Preparing update package...</value></data>
+	<data name="AboutDownloadedRestarting" xml:space="preserve"><value>Update downloaded. Restarting application...</value></data>
+	<data name="AboutUpdateFailed" xml:space="preserve"><value>Update failed.</value></data>
+	<data name="AboutInstallFailedMessage" xml:space="preserve"><value>The update could not be installed.&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+	<data name="AboutUnavailable" xml:space="preserve"><value>Unavailable</value></data>
+	<data name="AboutReadReleaseFailed" xml:space="preserve"><value>Could not read release information.</value></data>
+	<data name="AboutNewerInstallable" xml:space="preserve"><value>A newer version is ready to install.</value></data>
+	<data name="AboutNewerNoPackage" xml:space="preserve"><value>A newer version is available, but it does not contain a supported update package.</value></data>
+	<data name="AboutAlreadyLatest" xml:space="preserve"><value>You are already on the latest version for this channel.</value></data>
+	<data name="AboutNoReleaseInfo" xml:space="preserve"><value>No release information is available.</value></data>
+	<data name="CommonFilterDescription" xml:space="preserve"><value>Common (CSN)</value></data>
+	<data name="ShowActiveFromDisabledTooltip" xml:space="preserve"><value>Even if a setting source is off, show its settings when they are active in the current profile (predefined, global, or user value).</value></data>
+	<data name="SettingNameInactiveTooltip" xml:space="preserve"><value>Allow a setting's name and description to come from sources that are currently disabled.</value></data>
+	<data name="AddSettingIdTooltip" xml:space="preserve"><value>Prefix the setting id to the setting name in the list (double-click a name to copy its id).</value></data>
+	<data name="AddPredefinedAppListTooltip" xml:space="preserve"><value>Let the predefined scan (app list) values merge into the matching common values instead of showing as separate rows.</value></data>
+	<data name="FilterRestoreDefaultsTooltip" xml:space="preserve"><value>Reset all filter and value options to their defaults</value></data>
+	<data name="NvidiaProfilesFilter" xml:space="preserve"><value>NVIDIA PROFILE INSPECTOR Profiles</value></data>
+	<data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
+	<data name="SplashPreparing" xml:space="preserve"><value>Preparing driver profiles and settings...</value></data>
+	<data name="SplashLoading" xml:space="preserve"><value>Loading application</value></data>
+	<data name="Apply" xml:space="preserve"><value>Apply</value></data>
+	<data name="ErrorPrefix" xml:space="preserve"><value>Error: {0}</value></data>
+	<data name="RestoreProfilePrompt" xml:space="preserve"><value>Restore profile to NVIDIA driver defaults?</value></data>
+	<data name="RestoreProfileTitle" xml:space="preserve"><value>Restore Profile</value></data>
+	<data name="RestoreProfileSuccess" xml:space="preserve"><value>Profile successfully restored to driver defaults!</value></data>
+	<data name="DeleteProfilePrompt" xml:space="preserve"><value>Really delete this profile?&#xD;&#xA;&#xD;&#xA;Note: NVIDIA predefined profiles can not be restored until next driver installation!</value></data>
+	<data name="DeleteProfileTitle" xml:space="preserve"><value>Delete Profile</value></data>
+	<data name="DeleteProfileSuccess" xml:space="preserve"><value>Profile successfully deleted.</value></data>
+	<data name="RemoveApplicationPromptFormat" xml:space="preserve"><value>Remove application '{0}' from profile?</value></data>
+	<data name="RemoveApplicationTitle" xml:space="preserve"><value>Remove Application</value></data>
+	<data name="CurrentProfileExported" xml:space="preserve"><value>Current Profile exported successfully!</value></data>
+	<data name="WaitModifiedProfilesScan" xml:space="preserve"><value>Waiting for the modified profiles scan to finish...</value></data>
+	<data name="CustomizedProfilesExported" xml:space="preserve"><value>All customized profiles exported successfully!</value></data>
+	<data name="NvidiaTextProfilesExported" xml:space="preserve"><value>All profiles exported in NVIDIA text format!</value></data>
+	<data name="ProfilesImportSuccess" xml:space="preserve"><value>Profile(s) successfully imported!</value></data>
+	<data name="ImportWarningsFormat" xml:space="preserve"><value>Some profile(s) could not be imported!&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+	<data name="ProfilesMergedSuccess" xml:space="preserve"><value>Imported profile(s) were merged successfully.</value></data>
+	<data name="MergeWarningsFormat" xml:space="preserve"><value>Merge completed with warnings:&#xD;&#xA;&#xD;&#xA;{0}</value></data>
+	<data name="ImportErrorFormat" xml:space="preserve"><value>Import Error: {0}</value></data>
+	<data name="AllProfilesImportedSuccess" xml:space="preserve"><value>All profiles imported successfully!</value></data>
+	<data name="ApplicationInUseFormat" xml:space="preserve"><value>Application already in use by profile '{0}'</value></data>
+	<data name="ApplicationInUseOtherProfile" xml:space="preserve"><value>Application already in use by other profile</value></data>
+	<data name="SettingsAppliedSuccess" xml:space="preserve"><value>Settings applied successfully.</value></data>
+	<data name="NvidiaTextFilesFilter" xml:space="preserve"><value>NVIDIA Text Files|*.txt</value></data>
+	<data name="ContributorChiefArchitect" xml:space="preserve"><value>Chief Architect (Emeritus)</value></data>
+	<data name="ContributorLeadDeveloper" xml:space="preserve"><value>Lead Developer</value></data>
+	<data name="ContributorDeveloperResearcher" xml:space="preserve"><value>Developer &amp; Driver Settings Researcher</value></data>
+	<data name="Contributor" xml:space="preserve"><value>Contributor</value></data>
+	<data name="WarningTitle" xml:space="preserve"><value>Warning</value></data>
+	<data name="ErrorTitle" xml:space="preserve"><value>Error</value></data>
+	<data name="ProfileSelectedForAppFormat" xml:space="preserve"><value>Profile for '{0}' has been selected!</value></data>
+	<data name="CreateProfileForAppPrompt" xml:space="preserve"><value>Would you like to create a new profile for this application?</value></data>
+	<data name="ProfileNotFoundTitle" xml:space="preserve"><value>Profile not found!</value></data>
+	<data name="SettingRestoredFormat" xml:space="preserve"><value>"{0}" restored to NVIDIA default.</value></data>
+	<data name="SettingsCopied" xml:space="preserve"><value>Settings copied to clipboard!</value></data>
+	<data name="SettingIdCopiedFormat" xml:space="preserve"><value>Setting ID {0} copied to clipboard.</value></data>
+	<data name="CustomSettingsOverrideTitle" xml:space="preserve"><value>Custom Settings Override</value></data>
+	<data name="CustomSettingsOverrideMessage" xml:space="preserve"><value>CustomSettingNames.xml is being loaded from the application directory instead of the embedded default resource.&#xD;&#xA;&#xD;&#xA;This means the custom setting metadata has been overridden locally. That can be intentional, but names, groups, descriptions, and values may no longer match the embedded defaults shipped with this build.&#xD;&#xA;&#xD;&#xA;Possible consequences:&#xD;&#xA;- outdated or mismatched setting names&#xD;&#xA;- stale descriptions or value labels&#xD;&#xA;- missing newer embedded settings or metadata fixes&#xD;&#xA;- grouping differences compared to the embedded defaults&#xD;&#xA;&#xD;&#xA;If that is not intended, remove or rename the external CustomSettingNames.xml in the application folder so the embedded resource is used again.</value></data>
+</root>
