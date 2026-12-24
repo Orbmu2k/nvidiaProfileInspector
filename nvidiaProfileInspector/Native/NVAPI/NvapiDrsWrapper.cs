@@ -808,6 +808,9 @@ namespace nvidiaProfileInspector.Native.NVAPI2
                         GetDelegate(0x6C2D048C, out GetErrorMessage);
                         GetDelegate(0x01053FA5, out GetInterfaceVersionString);
                         GetDelegate(0x2926AAAD, out SYS_GetDriverAndBranchVersion);
+                        GetDelegate(0x1E9D8A31, out DISP_GetGDIPrimaryDisplayId);
+                        GetDelegate(0xBB8052C3, out DISP_GetDsrSettings);
+                        GetDelegate(0x0B396D98, out DISP_SetDsrSettings);
                         GetDelegate(0x0694D52E, out DRS_CreateSession);
                         GetDelegate(0xDAD9CFF8, out DRS_DestroySession);
                         GetDelegate(0x375DBD6B, out DRS_LoadSettings);
