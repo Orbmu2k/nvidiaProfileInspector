@@ -642,7 +642,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             AddApplicationCommand = new RelayCommand(_ => AddApplication());
             RemoveApplicationCommand = new RelayCommand(param => RemoveApplication(param as ApplicationItem));
             ImportProfileCommand = new RelayCommand(ImportProfile);
-            OpenBitEditorCommand = new RelayCommand(OpenBitEditor, () => SelectedSetting != null);
+            OpenBitEditorCommand = new RelayCommand(OpenBitEditor, () => SelectedSetting != null && !SelectedSetting.IsDsrSetting);
             ResetValueCommand = new RelayCommand(ResetValue);
             CopySettingIdCommand = new RelayCommand(CopySettingId);
             CopySettingsCommand = new RelayCommand(CopySettingsToClipboard);
@@ -947,7 +947,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 return;
             }
 
-            var description = _metaService.GetDescription(_selectedSetting.SettingId);
+            var description = _selectedSetting.OriginalItem is DsrSetting dsr
+                ? dsr.Description
+                : _metaService.GetDescription(_selectedSetting.SettingId);
             description = DlssHelper.ReplaceDlssVersions(description ?? "");
             if (!string.IsNullOrEmpty(_selectedSetting.AlternateNames))
                 description = $"Alternate names: {_selectedSetting.AlternateNames}\r\n{description}";
@@ -963,6 +965,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
             if (item == null)
                 return true;
+
+            if (item.OriginalItem is DsrSetting dsr)
+                return dsr.Validate(item.SelectedValue, out errorMessage);
 
             // Validate strictly by the item's effective type; the value lists alone are not
             // a reliable type indicator (any of them may be empty-but-present).
@@ -1093,6 +1098,12 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 tempSettings.Add(vm);
             }
 
+            if (IsGlobalProfile)
+            {
+                foreach (var dsr in DsrSetting.GetSettings())
+                    tempSettings.Add(new SettingItemViewModel(dsr) { StringValues = dsr.Values });
+            }
+
             var settings = UserSettings.LoadSettings();
             if (settings.FavoriteSettingIds != null)
             {
@@ -1127,8 +1138,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         private void ApplyChanges()
         {
-            var oldSelectedSettingId = _selectedSetting?.SettingId;
-
+            var dsrChanges = new Dictionary<DsrSetting, string>();
             var settingsToStore = new List<KeyValuePair<uint, string>>();
 
             foreach (var item in Settings)
@@ -1136,14 +1146,33 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 var original = item.OriginalItem;
                 var currentValue = item.SelectedValue;
 
+                if (original is DsrSetting dsr)
+                {
+                    if (!item.IsModified)
+                        continue;
+
+                    dsrChanges.Add(dsr, currentValue);
+                    continue;
+                }
+
                 if (original.ValueText != currentValue || item.IsModified && item.IsInheritedGlobalValue)
                     settingsToStore.Add(new KeyValuePair<uint, string>(item.SettingId, currentValue));
+            }
+
+            if (dsrChanges.Count > 0 && !DsrSetting.Apply(dsrChanges, out var dsrError))
+            {
+                ShowSnackbar(dsrError, "Error");
+                return;
             }
 
             if (settingsToStore.Count > 0)
             {
                 _settingService.StoreSettingsToProfile(_currentProfile, settingsToStore);
                 AddModifiedProfileToCache(_currentProfile, _scannerService.UserProfiles.Contains(_currentProfile));
+            }
+
+            if (dsrChanges.Count > 0 || settingsToStore.Count > 0)
+            {
                 RefreshCurrentProfile();
                 ShowSnackbar("Settings applied successfully.", "Success");
             }
@@ -1172,6 +1201,14 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         private void OnSettingItemPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(SettingItemViewModel.SelectedValue) &&
+                sender is SettingItemViewModel item && item.OriginalItem is DsrSetting dsr && item.SelectedValue == "On")
+            {
+                var other = Settings.FirstOrDefault(s => s.OriginalItem is DsrSetting candidate && dsr.ConflictsWith(candidate));
+                if (other != null)
+                    other.SelectedValue = "Off";
+            }
+
             if (e.PropertyName == nameof(SettingItemViewModel.IsModified))
             {
                 OnPropertyChanged(nameof(HasPendingChanges));
@@ -1664,6 +1701,15 @@ namespace nvidiaProfileInspector.UI.ViewModels
             if (_selectedSetting == null || !_selectedSetting.IsUserDefined)
                 return;
 
+            if (_selectedSetting.OriginalItem is DsrSetting dsr)
+            {
+                if (DsrSetting.Apply(new Dictionary<DsrSetting, string> { { dsr, dsr.DefaultValue } }, out var error))
+                    RefreshCurrentProfile();
+                else
+                    ShowSnackbar(error, "Error");
+                return;
+            }
+
             var selectedSettingId = _selectedSetting.SettingId;
             var settingName = _selectedSetting.DisplayName;
 
@@ -1693,7 +1739,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
         // Double-click on a setting name copies its setting id to the clipboard.
         private void CopySettingId(object parameter)
         {
-            if (!(parameter is SettingItemViewModel item))
+            if (!(parameter is SettingItemViewModel item) || item.IsDsrSetting)
                 return;
 
             try
