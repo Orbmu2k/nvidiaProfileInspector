@@ -642,7 +642,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             AddApplicationCommand = new RelayCommand(_ => AddApplication());
             RemoveApplicationCommand = new RelayCommand(param => RemoveApplication(param as ApplicationItem));
             ImportProfileCommand = new RelayCommand(ImportProfile);
-            OpenBitEditorCommand = new RelayCommand(OpenBitEditor, () => SelectedSetting != null);
+            OpenBitEditorCommand = new RelayCommand(OpenBitEditor, () => SelectedSetting != null && !SelectedSetting.IsVideoSetting);
             ResetValueCommand = new RelayCommand(ResetValue);
             CopySettingIdCommand = new RelayCommand(CopySettingId);
             CopySettingsCommand = new RelayCommand(CopySettingsToClipboard);
@@ -947,7 +947,9 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 return;
             }
 
-            var description = _metaService.GetDescription(_selectedSetting.SettingId);
+            var description = _selectedSetting.IsVideoSetting
+                ? "Upscales video on this display in supported applications. Higher quality levels use more GPU resources."
+                : _metaService.GetDescription(_selectedSetting.SettingId);
             description = DlssHelper.ReplaceDlssVersions(description ?? "");
             if (!string.IsNullOrEmpty(_selectedSetting.AlternateNames))
                 description = $"Alternate names: {_selectedSetting.AlternateNames}\r\n{description}";
@@ -963,6 +965,15 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
             if (item == null)
                 return true;
+
+            if (item.IsVideoSetting)
+            {
+                if (item.DwordValues.Any(v => v.ValueName == item.SelectedValue))
+                    return true;
+
+                errorMessage = "Select Off or a quality level from 1 to 4.";
+                return false;
+            }
 
             // Validate strictly by the item's effective type; the value lists alone are not
             // a reliable type indicator (any of them may be empty-but-present).
@@ -1093,6 +1104,12 @@ namespace nvidiaProfileInspector.UI.ViewModels
                 tempSettings.Add(vm);
             }
 
+            if (IsGlobalProfile)
+            {
+                foreach (var video in VideoSuperResolutionSetting.GetSettings())
+                    tempSettings.Add(new SettingItemViewModel(video) { DwordValues = VideoSuperResolutionSetting.Values });
+            }
+
             var settings = UserSettings.LoadSettings();
             if (settings.FavoriteSettingIds != null)
             {
@@ -1127,7 +1144,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         private void ApplyChanges()
         {
-            var oldSelectedSettingId = _selectedSetting?.SettingId;
+            var videoChanged = false;
 
             var settingsToStore = new List<KeyValuePair<uint, string>>();
 
@@ -1135,6 +1152,20 @@ namespace nvidiaProfileInspector.UI.ViewModels
             {
                 var original = item.OriginalItem;
                 var currentValue = item.SelectedValue;
+
+                if (original is VideoSuperResolutionSetting video)
+                {
+                    if (item.IsModified)
+                    {
+                        if (!video.Apply(currentValue))
+                        {
+                            ShowSnackbar($"Could not apply {item.SettingText}.", "Error");
+                            return;
+                        }
+                        videoChanged = true;
+                    }
+                    continue;
+                }
 
                 if (original.ValueText != currentValue || item.IsModified && item.IsInheritedGlobalValue)
                     settingsToStore.Add(new KeyValuePair<uint, string>(item.SettingId, currentValue));
@@ -1144,6 +1175,10 @@ namespace nvidiaProfileInspector.UI.ViewModels
             {
                 _settingService.StoreSettingsToProfile(_currentProfile, settingsToStore);
                 AddModifiedProfileToCache(_currentProfile, _scannerService.UserProfiles.Contains(_currentProfile));
+            }
+
+            if (videoChanged || settingsToStore.Count > 0)
+            {
                 RefreshCurrentProfile();
                 ShowSnackbar("Settings applied successfully.", "Success");
             }
@@ -1664,6 +1699,15 @@ namespace nvidiaProfileInspector.UI.ViewModels
             if (_selectedSetting == null || !_selectedSetting.IsUserDefined)
                 return;
 
+            if (_selectedSetting.OriginalItem is VideoSuperResolutionSetting video)
+            {
+                if (video.Apply("Off"))
+                    RefreshCurrentProfile();
+                else
+                    ShowSnackbar($"Could not reset {_selectedSetting.SettingText}.", "Error");
+                return;
+            }
+
             var selectedSettingId = _selectedSetting.SettingId;
             var settingName = _selectedSetting.DisplayName;
 
@@ -1693,7 +1737,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
         // Double-click on a setting name copies its setting id to the clipboard.
         private void CopySettingId(object parameter)
         {
-            if (!(parameter is SettingItemViewModel item))
+            if (!(parameter is SettingItemViewModel item) || item.IsVideoSetting)
                 return;
 
             try

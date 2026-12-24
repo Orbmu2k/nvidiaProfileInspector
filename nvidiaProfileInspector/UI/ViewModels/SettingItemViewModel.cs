@@ -53,7 +53,7 @@ namespace nvidiaProfileInspector.UI.ViewModels
             var name = IsSettingHidden ? "[H] " + SettingText : SettingText;
 
             // Optionally prefix the setting id, unless the name already is the hex id itself.
-            if (ShowSettingIdInName && !(SettingText != null && SettingText.StartsWith("0x", System.StringComparison.OrdinalIgnoreCase)))
+            if (ShowSettingIdInName && !IsVideoSetting && !(SettingText != null && SettingText.StartsWith("0x", System.StringComparison.OrdinalIgnoreCase)))
                 name = SettingIdHex + " " + name;
 
             DisplayName = name;
@@ -139,7 +139,8 @@ namespace nvidiaProfileInspector.UI.ViewModels
 
         public uint SettingId => _item.SettingId;
         public NVDRS_SETTING_TYPE SettingType => _item.SettingType;
-        public string SettingIdHex => string.Format("0x{0:X8}", _item.SettingId);
+        public bool IsVideoSetting => _item is VideoSuperResolutionSetting;
+        public string SettingIdHex => IsVideoSetting ? "" : string.Format("0x{0:X8}", _item.SettingId);
         public string SettingText => _item.SettingText;
         public string ValueText => _item.ValueText;
         public string ValueRaw => _item.ValueRaw;
