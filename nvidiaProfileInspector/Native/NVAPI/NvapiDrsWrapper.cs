@@ -804,6 +804,10 @@ namespace nvidiaProfileInspector.Native.NVAPI2
                     {
                         #region FUNCTION IDs
                         GetDelegate(0x0150E828, out Initialize);
+                        GetDelegate(0x9ABDD40D, out EnumNvidiaDisplayHandle);
+                        GetDelegate(0x22A78B05, out GetAssociatedNvidiaDisplayName);
+                        GetDelegate(0x0B6EF8B9, out GetVideoStateEx);
+                        GetDelegate(0x9321CA5B, out SetVideoStateEx);
                         GetDelegate(0xD22BDD7E, out Unload);
                         GetDelegate(0x6C2D048C, out GetErrorMessage);
                         GetDelegate(0x01053FA5, out GetInterfaceVersionString);
